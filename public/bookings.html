@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop | Jeramica</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="/" class="logo">Jer<span>amica</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio">Portfolio</a></li>
+      <li><a href="/shop">Shop</a></li>
+      <li><a href="/bookings">Workshop</a></li>
+    </ul>
+  </nav>
+
+  <section class="container" style="padding-top: 8rem;">
+    <h2 class="section-title">Prenota un Workshop</h2>
+    <p style="text-align: center; max-width: 600px; margin: 1.5rem auto;">
+      Esperienze creative di 3 ore nel mio laboratorio. Materiali inclusi, pezzo finito da portare a casa. Massimo 6 partecipanti per sessione.
+    </p>
+
+    <!-- Tipologie Workshop -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 3rem 0;">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+        <h3 style="color: var(--primary);">🏺 Ceramica Base</h3>
+        <p style="margin: 0.5rem 0;">Impara le tecniche fondamentali: colombino, lastra e tornio base.</p>
+        <strong style="color: var(--secondary);">€ 75/persona</strong>
+      </div>
+      
+      <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+        <h3 style="color: var(--primary);">🎨 Smaltatura Creativa</h3>
+        <p style="margin: 0.5rem 0;">Sperimenta con smalti naturali, ingobbi e tecniche decorative.</p>
+        <strong style="color: var(--secondary);">€ 85/persona</strong>
+      </div>
+      
+      <div style="background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+        <h3 style="color: var(--primary);">🔥 Raku Experience</h3>
+        <p style="margin: 0.5rem 0;">Vivi l'emozione della cottura Raku con effetti unici e irripetibili.</p>
+        <strong style="color: var(--secondary);">€ 95/persona</strong>
+      </div>
+    </div>
+
+    <!-- Form Prenotazione -->
+    <form class="booking-form" id="bookingForm">
+      <div class="form-group">
+        <label for="name">Nome Completo *</label>
+        <input type="text" id="name" name="name" required placeholder="Il tuo nome">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="tua@email.com">
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Telefono (opzionale)</label>
+        <input type="tel" id="phone" name="phone" placeholder="+39 ...">
+      </div>
+      
+      <div class="form-group">
+        <label for="workshopType">Tipo di Workshop *</label>
+        <select id="workshopType" name="workshopType" required>
+          <option value="">Scegli un'esperienza...</option>
+          <option value="base">🏺 Ceramica Base - €75</option>
+          <option value="smaltatura">🎨 Smaltatura Creativa - €85</option>
+          <option value="raku">🔥 Raku Experience - €95</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="date">Data Preferita *</label>
+        <input type="date" id="date" name="date" required min="">
+      </div>
+      
+      <div class="form-group">
+        <label for="notes">Note o Richieste Speciali</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Es: allergie, livello di esperienza, preferenze..."></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">Invia Richiesta Prenotazione</button>
+    </form>
+
+    <div id="bookingMessage" style="margin-top: 1.5rem; padding: 1rem; border-radius: 12px; display: none; text-align: center;"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Jeramica</strong> — Ceramica Artistica Fatta a Mano</p>
+    <p style="margin-top: 0.5rem; opacity: 0.8;">
+      <a href="mailto:hello@jeramica.it">hello@jeramica.it</a> • 
+      <a href="tel:+39123456789">+39 123 456 789</a>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

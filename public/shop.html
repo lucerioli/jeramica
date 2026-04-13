@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Jeramica</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="/" class="logo">Jer<span>amica</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio">Portfolio</a></li>
+      <li><a href="/shop">Shop</a></li>
+      <li><a href="/bookings">Workshop</a></li>
+    </ul>
+  </nav>
+
+  <section class="container" style="padding-top: 8rem;">
+    <h2 class="section-title">Acquista le Mie Creazioni</h2>
+    <p style="text-align: center; max-width: 600px; margin: 1.5rem auto;">
+      Ogni pezzo è unico, fatto a mano con amore. Spedizione in Italia con imballo artigianale anti-urto.
+    </p>
+
+    <div class="shop-grid">
+      <!-- Prodotto 1 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600" alt="Vaso Aurora" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3>Vaso "Aurora"</h3>
+          <p style="opacity: 0.8; font-size: 0.95rem;">Grès smaltato a fuoco, 35cm</p>
+          <div class="product-price">€ 89,00</div>
+          <button class="add-to-cart" data-id="vaso-aurora">Aggiungi al Carrello</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 2 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600" alt="Set tazze" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3>Set Tazze "Natura"</h3>
+          <p style="opacity: 0.8; font-size: 0.95rem;">Terrecotta naturale, 4 pezzi</p>
+          <div class="product-price">€ 65,00</div>
+          <button class="add-to-cart" data-id="set-natura">Aggiungi al Carrello</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 3 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1578749596996-8e61c5c6c93c?w=600" alt="Piatto Luna" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3>Piatto "Luna"</h3>
+          <p style="opacity: 0.8; font-size: 0.95rem;">Smalto cristallizzato, 30cm</p>
+          <div class="product-price">€ 45,00</div>
+          <button class="add-to-cart" data-id="piatto-luna">Aggiungi al Carrello</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1602432292958-5c3c8f8c8c8e?w=600" alt="Brocca Fonte" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3>Brocca "Fonte"</h3>
+          <p style="opacity: 0.8; font-size: 0.95rem;">Terrecotta ingobbiata, 1.2L</p>
+          <div class="product-price">€ 52,00</div>
+          <button class="add-to-cart" data-id="brocca-fonte">Aggiungi al Carrello</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrello (semplice) -->
+    <div id="cart-section" style="margin-top: 4rem; padding: 2rem; background: var(--white); border-radius: 20px; box-shadow: var(--shadow); display: none;">
+      <h3 style="margin-bottom: 1rem;">🛒 Il Tuo Carrello</h3>
+      <ul id="cart-items" style="margin-bottom: 1.5rem;"></ul>
+      <div style="font-weight: 600; margin-bottom: 1rem;">Totale: <span id="cart-total">€ 0,00</span></div>
+      <button class="cta-button" id="checkout-btn">Procedi all'Ordine</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Jeramica</strong> — Ceramica Artistica Fatta a Mano</p>
+    <p style="margin-top: 0.5rem; opacity: 0.8;">
+      <a href="mailto:hello@jeramica.it">hello@jeramica.it</a> • 
+      <a href="tel:+39123456789">+39 123 456 789</a>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
