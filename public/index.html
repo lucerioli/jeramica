@@ -4,111 +4,104 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeramica | Ceramica Artistica & Workshop</title>
-  
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  
-  <!-- Meta SEO -->
   <meta name="description" content="Jeramica: ceramiche artistiche fatte a mano, portfolio e workshop creativi. Scopri l'arte della ceramica con passione.">
 </head>
 <body>
-  
-  <!-- NAVBAR -->
+  <div class="page-loader"><div class="loader-content"><div class="loader-circle"></div><div class="loader-text">Jeramica si sta preparando...</div></div></div>
+  <div class="cursor"></div>
+
   <nav class="navbar">
     <a href="/" class="logo">Jer<span>amica</span></a>
     <button class="menu-toggle" id="menuToggle">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="/">Home</a></li>
-      <li><a href="/portfolio">Portfolio</a></li>
+      <li><a href="/chi-sono">Chi Sono</a></li>
+      <li><a href="/laboratorio">Il Laboratorio</a></li>
       <li><a href="/shop">Shop</a></li>
       <li><a href="/bookings">Workshop</a></li>
+      <li><a href="/contatti">Contatti</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Arte nella terra,<br>anima nelle mani</h1>
-      <p>Sono un tecnico ceramista e creo pezzi unici che raccontano storie. Scopri le mie opere, acquista creazioni artigianali o partecipa ai miei workshop esperienziali.</p>
-      <div>
+      <h1 class="animate-on-scroll">Arte nella terra,<br>anima nelle mani</h1>
+      <p class="animate-on-scroll delay-1">Sono un tecnico ceramista e creo pezzi unici che raccontano storie. Scopri le mie opere, acquista creazioni artigianali o partecipa ai miei workshop esperienziali.</p>
+      <div class="hero-buttons animate-on-scroll delay-2">
         <a href="/shop" class="cta-button">Scopri lo Shop</a>
         <a href="/bookings" class="cta-button secondary">Prenota Workshop</a>
       </div>
     </div>
   </section>
 
-  <!-- INTRO -->
   <section class="container">
-    <h2 class="section-title">La Mia Filosofia</h2>
-    <div style="max-width: 700px; margin: 3rem auto; text-align: center; font-size: 1.1rem;">
-      <p>Ogni pezzo di ceramica che creo nasce dall'incontro tra tecnica millenaria e sensibilità contemporanea. Lavoro l'argilla con le mani, rispettando i tempi della materia, per trasformare la terra in emozione.</p>
+    <h2 class="section-title animate-on-scroll">La Mia Filosofia</h2>
+    <div class="section-subtitle animate-on-scroll delay-1" style="max-width: 700px; margin: 2rem auto; text-align: center; font-size: 1.1rem;">
+      <p>Ogni pezzo nasce dall'incontro tra tecnica millenaria e sensibilità contemporanea. Lavoro l'argilla con le mani, rispettando i tempi della materia, per trasformare la terra in emozione.</p>
       <br>
       <p>I miei workshop sono esperienze immersive dove impari non solo la tecnica, ma ad ascoltare il linguaggio silenzioso dell'argilla.</p>
     </div>
   </section>
 
-  <!-- PREVIEW PORTFOLIO -->
-  <section style="background: #FFF5EB;">
+  <section style="background: linear-gradient(135deg, #FFF5EB 0%, var(--light) 100%);">
     <div class="container">
-      <h2 class="section-title">Alcune Creazioni</h2>
-      <div class="portfolio-grid">
-        <div class="portfolio-item">
-          <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600" alt="Vaso ceramica" loading="lazy">
-          <div class="portfolio-overlay">
-            <h3>Vaso "Aurora"</h3>
-            <p>Grès smaltato a fuoco</p>
-          </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+        <div class="animate-on-scroll">
+          <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Chi è Jeramica?</h2>
+          <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Scopri il percorso, la passione e la tecnica dietro ogni creazione. Dalla prima volta con l'argilla alla professione di tecnico ceramista.</p>
+          <a href="/chi-sono" class="cta-button secondary">Leggi la Mia Storia →</a>
         </div>
-        <div class="portfolio-item">
-          <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600" alt="Tazza artigianale" loading="lazy">
-          <div class="portfolio-overlay">
-            <h3>Set Tazze "Natura"</h3>
-            <p>Terrecotta naturale</p>
-          </div>
+        <div class="parallax-wrapper animate-on-scroll delay-1" style="border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);">
+          <img src="https://images.unsplash.com/photo-1581235746856-8e61c5c6c93c?w=800" alt="Il ceramista al lavoro" class="parallax-image" loading="lazy">
         </div>
-        <div class="portfolio-item">
-          <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600" alt="Scultura ceramica" loading="lazy">
-          <div class="portfolio-overlay">
-            <h3>Scultura "Flusso"</h3>
-            <p>Raku giapponese</p>
-          </div>
-        </div>
-      </div>
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="/portfolio" class="cta-button secondary">Vedi Tutto il Portfolio →</a>
       </div>
     </div>
   </section>
 
-  <!-- CTA WORKSHOP -->
-  <section class="container" style="text-align: center;">
-    <h2 class="section-title">Vivi l'Esperienza</h2>
-    <p style="max-width: 600px; margin: 2rem auto; font-size: 1.1rem;">
-      I miei workshop sono pensati per tutti: principianti e appassionati. In un'atmosfera rilassata e creativa, imparerai le basi della ceramica creando il tuo pezzo unico da portare a casa.
-    </p>
-    <a href="/bookings" class="cta-button">Prenota la Tua Sessione</a>
+  <section class="container">
+    <h2 class="section-title animate-on-scroll">Il Mio Laboratorio</h2>
+    <p class="section-subtitle animate-on-scroll delay-1" style="text-align: center; max-width: 650px; margin: 0 auto 3rem;">Uno spazio dove la terra prende forma: torni, forni, smalti naturali e tanta passione. Vieni a scoprirlo dal vivo.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+      <div class="lab-card animate-on-scroll"><div class="lab-card-content" style="padding: 1.5rem; text-align: center;"><div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🪴</div><strong>Modellazione</strong><p style="font-size: 0.9rem; opacity: 0.85; margin-top: 0.5rem;">Tornio, colombino, lastra</p></div></div>
+      <div class="lab-card animate-on-scroll delay-1"><div class="lab-card-content" style="padding: 1.5rem; text-align: center;"><div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎨</div><strong>Smaltatura</strong><p style="font-size: 0.9rem; opacity: 0.85; margin-top: 0.5rem;">Smalti naturali e ingobbi</p></div></div>
+      <div class="lab-card animate-on-scroll delay-2"><div class="lab-card-content" style="padding: 1.5rem; text-align: center;"><div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔥</div><strong>Cottura</strong><p style="font-size: 0.9rem; opacity: 0.85; margin-top: 0.5rem;">Forni fino a 1280°C</p></div></div>
+    </div>
+    <div style="text-align: center;"><a href="/laboratorio" class="cta-button">Visita il Laboratorio →</a></div>
   </section>
 
-  <!-- FOOTER -->
+  <section style="background: linear-gradient(135deg, var(--light) 0%, #FFF5EB 100%);">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">Le Mie Creazioni</h2>
+      <p class="section-subtitle animate-on-scroll delay-1" style="text-align: center; max-width: 650px; margin: 0 auto 3rem;">Pezzi unici fatti a mano, pronti per entrare nella tua casa. Ogni acquisto sostiene l'artigianato locale e sostenibile.</p>
+      <div class="shop-grid">
+        <div class="product-card animate-on-scroll"><div class="product-image"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600" alt="Vaso Aurora" loading="lazy"><span class="product-badge">Nuovo</span></div><div class="product-info"><h3>Vaso "Aurora"</h3><p style="opacity: 0.8; font-size: 0.95rem;">Grès smaltato a fuoco, 35cm</p><div class="product-price">€ 89,00</div><button class="add-to-cart" data-id="vaso-aurora">Aggiungi al Carrello</button></div></div>
+        <div class="product-card animate-on-scroll delay-1"><div class="product-image"><img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600" alt="Set tazze" loading="lazy"></div><div class="product-info"><h3>Set Tazze "Natura"</h3><p style="opacity: 0.8; font-size: 0.95rem;">Terrecotta naturale, 4 pezzi</p><div class="product-price">€ 65,00</div><button class="add-to-cart" data-id="set-natura">Aggiungi al Carrello</button></div></div>
+        <div class="product-card animate-on-scroll delay-2"><div class="product-image"><img src="https://images.unsplash.com/photo-1578749596996-8e61c5c6c93c?w=600" alt="Piatto Luna" loading="lazy"></div><div class="product-info"><h3>Piatto "Luna"</h3><p style="opacity: 0.8; font-size: 0.95rem;">Smalto cristallizzato, 30cm</p><div class="product-price">€ 45,00</div><button class="add-to-cart" data-id="piatto-luna">Aggiungi al Carrello</button></div></div>
+      </div>
+      <div style="text-align: center; margin-top: 2.5rem;"><a href="/shop" class="cta-button secondary">Vedi Tutto lo Shop →</a></div>
+    </div>
+  </section>
+
+  <section class="container text-center">
+    <h2 class="section-title animate-on-scroll">Vivi l'Esperienza</h2>
+    <p class="section-subtitle animate-on-scroll delay-1" style="max-width: 600px; margin: 2rem auto;">I miei workshop sono pensati per tutti: principianti e appassionati. In un'atmosfera rilassata e creativa, imparerai le basi della ceramica creando il tuo pezzo unico.</p>
+    <a href="/bookings" class="cta-button animate-on-scroll delay-2">Prenota la Tua Sessione</a>
+  </section>
+
   <footer>
-    <p>© 2026 <strong>Jeramica</strong> — Ceramica Artistica Fatta a Mano</p>
-    <p style="margin-top: 0.5rem; opacity: 0.8;">
-      <a href="mailto:hello@jeramica.it">hello@jeramica.it</a> • 
-      <a href="tel:+39123456789">+39 123 456 789</a>
-    </p>
-    <p style="margin-top: 1rem; font-size: 0.9rem;">
-      Seguimi su 
-      <a href="#">Instagram</a> • 
-      <a href="#">Pinterest</a>
-    </p>
+    <div class="footer-content">
+      <div class="footer-brand"><a href="/" class="logo">Jer<span>amica</span></a><p>Ceramica artistica fatta a mano con passione e rispetto per la terra.</p></div>
+      <div class="footer-links"><h4>Navigazione</h4><ul><li><a href="/">Home</a></li><li><a href="/chi-sono">Chi Sono</a></li><li><a href="/laboratorio">Il Laboratorio</a></li><li><a href="/shop">Shop</a></li><li><a href="/bookings">Workshop</a></li><li><a href="/contatti">Contatti</a></li></ul></div>
+      <div class="footer-links"><h4>Legale</h4><ul><li><a href="/privacy">Privacy & Cookie Policy</a></li></ul></div>
+      <div class="footer-links"><h4>Contatti</h4><ul><li><a href="mailto:hello@jeramica.it">hello@jeramica.it</a></li><li><a href="tel:+39123456789">+39 123 456 789</a></li><li><a href="#">Via dell'Argilla 42, Italia</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 <strong>Jeramica</strong> — Tutti i diritti riservati. Realizzato con ❤️ e argilla.</p></div>
   </footer>
 
-  <!-- JS -->
   <script src="js/main.js"></script>
 </body>
 </html>
