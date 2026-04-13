@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il Laboratorio | Jeramica</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  
+  <meta name="description" content="Entra nel laboratorio di Jeramica: scopri gli spazi, gli strumenti e il processo creativo dietro ogni creazione in ceramica.">
+</head>
+<body>
+  
+  <!-- Page Loader -->
+  <div class="page-loader">
+    <div class="loader-content">
+      <div class="loader-circle"></div>
+      <div class="loader-text">Il laboratorio si sta preparando...</div>
+    </div>
+  </div>
+  
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="logo">Jer<span>amica</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/chi-sono">Chi Sono</a></li>
+      <li><a href="/laboratorio">Il Laboratorio</a></li>
+      <li><a href="/shop">Shop</a></li>
+      <li><a href="/bookings">Workshop</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Lab -->
+  <section class="container" style="padding-top: 7rem;">
+    <div class="lab-hero">
+      <div class="lab-hero-content animate-on-scroll">
+        <h2>Benvenuto nel Mio Laboratorio</h2>
+        <p>Uno spazio dove la terra prende forma, il fuoco trasforma e le idee diventano realtà.</p>
+        <a href="#spazi" class="cta-button ghost" style="margin-top: 1.5rem;">Esplora gli Spazi ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="container">
+    <h2 class="section-title animate-on-scroll">Dove Nasce la Magia</h2>
+    <p class="section-subtitle animate-on-scroll delay-1">
+      Il mio laboratorio è un ecosistema creativo: qui convivono tradizione e innovazione, strumenti antichi e tecniche sperimentali. Ogni angolo ha una funzione, ogni attrezzo una storia.
+    </p>
+  </section>
+
+  <!-- Lab Spaces Grid -->
+  <section id="spazi" class="container">
+    <div class="lab-grid">
+      <!-- Zona Modellazione -->
+      <div class="lab-card animate-on-scroll">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=800" 
+               alt="Tornio e zona modellazione" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>🪴 Zona Modellazione</h3>
+          <p>Il cuore pulsante del laboratorio. Qui l'argilla viene plasmata a mano o al tornio, con gesti lenti e consapevoli.</p>
+          <ul>
+            <li>Tornio a pedale tradizionale</li>
+            <li>Attrezzi in legno e metallo</li>
+            <li>Area colombino e lastra</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Zona Essiccazione -->
+      <div class="lab-card animate-on-scroll delay-1">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=800" 
+               alt="Scaffali per essiccazione" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>🌬️ Zona Essiccazione</h3>
+          <p>Uno spazio luminoso e ventilato dove i pezzi "respirano" prima della cottura. Il tempo qui è un ingrediente fondamentale.</p>
+          <ul>
+            <li>Scaffali in legno naturale</li>
+            <li>Controllo umidità e temperatura</li>
+            <li>Tempi di attesa: 3-7 giorni</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Zona Smaltatura -->
+      <div class="lab-card animate-on-scroll delay-2">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1578749596996-8e61c5c6c93c?w=800" 
+               alt="Smalti e pigmenti naturali" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>🎨 Zona Smaltatura</h3>
+          <p>Qui creo le mie ricette segrete: smalti naturali, ossidi minerali, ingobbi colorati. Ogni applicazione è un atto pittorico.</p>
+          <ul>
+            <li>Smalti privi di piombo</li>
+            <li>Pigmenti da terre locali</li>
+            <li>Tecniche: immersione, pennello, spruzzo</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Zona Cottura -->
+      <div class="lab-card animate-on-scroll">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1602432292958-5c3c8f8c8c8e?w=800" 
+               alt="Forno per ceramica" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>🔥 Zona Cottura</h3>
+          <p>Il momento della trasformazione. I forni raggiungono temperature fino a 1280°C, dove l'argilla diventa pietra e lo smalto vetro.</p>
+          <ul>
+            <li>Forno elettrico a controllo digitale</li>
+            <li>Cotture: biscotto, smalto, Raku</li>
+            <li>Cicli: 8-24 ore a seconda della tecnica</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Zona Finitura -->
+      <div class="lab-card animate-on-scroll delay-1">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1581235720961-4c9b6c8c8c8c?w=800" 
+               alt="Finitura manuale dei pezzi" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>✨ Zona Finitura</h3>
+          <p>Dopo il raffreddamento, ogni pezzo viene ispezionato, levigato e preparato per la consegna. La cura dei dettagli è tutto.</p>
+          <ul>
+            <li>Levigatura a mano con carte abrasive</li>
+            <li>Controllo qualità visivo e tattile</li>
+            <li>Imballo artigianale anti-urto</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Zona Workshop -->
+      <div class="lab-card animate-on-scroll delay-2">
+        <div class="lab-card-image">
+          <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=800" 
+               alt="Area workshop con partecipanti" 
+               loading="lazy">
+        </div>
+        <div class="lab-card-content">
+          <h3>👥 Area Workshop</h3>
+          <p>Uno spazio accogliente dove ospito i miei corsi. Tavoli ampi, luce naturale e un'atmosfera rilassata per imparare creando.</p>
+          <ul>
+            <li>Postazioni per 6 partecipanti</li>
+            <li>Materiali inclusi nel prezzo</li>
+            <li>Attrezzatura professionale a disposizione</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section style="background: linear-gradient(135deg, var(--light) 0%, #FFF5EB 100%);">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">Il Processo Creativo</h2>
+      <p class="section-subtitle animate-on-scroll delay-1">
+        Dalla terra al pezzo finito: un viaggio di 3-4 settimane, dove ogni fase è essenziale.
+      </p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; text-align: center;">
+        <div class="animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">1️⃣</div>
+          <strong>Preparazione</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">Scelta e impasto dell'argilla</p>
+        </div>
+        <div class="animate-on-scroll delay-1">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">2️⃣</div>
+          <strong>Modellazione</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">Forma al tornio o a mano</p>
+        </div>
+        <div class="animate-on-scroll delay-2">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">3️⃣</div>
+          <strong>Essiccazione</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">3-7 giorni di riposo</p>
+        </div>
+        <div class="animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">4️⃣</div>
+          <strong>Prima Cottura</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">Biscotto a 980°C</p>
+        </div>
+        <div class="animate-on-scroll delay-1">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">5️⃣</div>
+          <strong>Smaltatura</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">Applicazione decorativa</p>
+        </div>
+        <div class="animate-on-scroll delay-2">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">6️⃣</div>
+          <strong>Cottura Finale</strong>
+          <p style="font-size: 0.95rem; opacity: 0.9;">Smalto a 1200-1280°C</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit CTA -->
+  <section class="container text-center">
+    <h2 class="section-title animate-on-scroll">Vuoi Visitare il Laboratorio?</h2>
+    <p class="section-subtitle animate-on-scroll delay-1">
+      Organizzo visite guidate e sessioni esperienziali. Contattami per concordare una data.
+    </p>
+    <div class="hero-buttons animate-on-scroll delay-2">
+      <a href="/bookings" class="cta-button">Prenota una Visita</a>
+      <a href="mailto:hello@jeramica.it?subject=Visita%20Laboratorio" class="cta-button secondary">Scrivimi Direttamente</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="/" class="logo">Jer<span>amica</span></a>
+        <p>Ceramica artistica fatta a mano con passione e rispetto per la terra.</p>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigazione</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/chi-sono">Chi Sono</a></li>
+          <li><a href="/laboratorio">Il Laboratorio</a></li>
+          <li><a href="/shop">Shop</a></li>
+          <li><a href="/bookings">Workshop</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="mailto:hello@jeramica.it">hello@jeramica.it</a></li>
+          <li><a href="tel:+39123456789">+39 123 456 789</a></li>
+          <li><a href="#">Via dell'Argilla 42, Italia</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Social</h4>
+        <ul>
+          <li><a href="#">Instagram @jeramica</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Jeramica</strong> — Tutti i diritti riservati. Realizzato con ❤️ e argilla.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>
