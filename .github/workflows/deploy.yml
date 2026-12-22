@@ -36,3 +36,4 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ./
+          timeout: 120000
