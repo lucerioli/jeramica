@@ -57,12 +57,18 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		position: sticky;
 		top: 0;
 		z-index: 30;
-		background: var(--header-bg);
+		background: var(--mogano);
 		color: var(--argilla-cruda);
+		border-bottom: 1px solid transparent;
+		transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+	}
+
+	header.small {
+		background: var(--header-bg-small);
 		backdrop-filter: saturate(1.4) blur(14px);
 		-webkit-backdrop-filter: saturate(1.4) blur(14px);
-		border-bottom: 1px solid transparent;
-		transition: border-color 0.3s;
+		color: var(--mogano);
+		border-color: var(--ingobbio);
 	}
 
 	header .wrap {
@@ -77,10 +83,6 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		height: 56px;
 	}
 
-	header.small {
-		border-color: rgba(254, 248, 236, 0.18);
-	}
-
 	.logo {
 		flex: none;
 		display: block;
@@ -89,12 +91,13 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 	.logo img {
 		height: 34px;
 		width: auto;
-		transition: height 0.35s;
+		transition: height 0.35s, filter 0.3s;
 		filter: brightness(0) invert(0.92);
 	}
 
 	header.small .logo img {
 		height: 26px;
+		filter: none;
 	}
 
 	nav.main {
@@ -115,6 +118,10 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 
 	nav.main a:hover {
 		background: rgba(254, 248, 236, 0.14);
+	}
+
+	header.small nav.main a:hover {
+		background: var(--biscotto);
 	}
 
 	.tools {
@@ -139,6 +146,10 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		background: rgba(254, 248, 236, 0.14);
 	}
 
+	header.small .icon:hover {
+		background: var(--biscotto);
+	}
+
 	.icon svg {
 		width: 22px;
 		height: 22px;
@@ -154,6 +165,11 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		border: 1.5px solid rgba(254, 248, 236, 0.3);
 		border-radius: 12px;
 		overflow: hidden;
+		transition: border-color 0.3s;
+	}
+
+	header.small .lang {
+		border-color: var(--ingobbio);
 	}
 
 	.lang a {
@@ -168,6 +184,11 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		font-weight: 600;
 		color: rgba(254, 248, 236, 0.75);
 		text-decoration: none;
+		transition: color 0.3s;
+	}
+
+	header.small .lang a {
+		color: var(--colore-testo-muto);
 	}
 
 	.lang a.on {
@@ -198,6 +219,12 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 			background: var(--mogano);
 			padding: 12px max(16px, 4vw) 20px;
 			border-bottom: 1px solid rgba(254, 248, 236, 0.18);
+			transition: background-color 0.3s, border-color 0.3s;
+		}
+
+		header.small nav.main.open {
+			background: var(--header-bg-small);
+			border-bottom-color: var(--ingobbio);
 		}
 
 		nav.main.open a {
