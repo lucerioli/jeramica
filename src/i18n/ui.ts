@@ -33,6 +33,7 @@ export const ui = {
 		"social.nuova_scheda": "si apre in una nuova scheda",
 		"btn.scopri_collezioni": "Scopri le collezioni",
 		"btn.la_mia_storia": "La mia storia",
+		"hero.claim": "Dalla terra alle emozioni tangibili, un pezzo alla volta.",
 	},
 	en: {
 		"nav.collezioni": "Collections",
@@ -59,6 +60,7 @@ export const ui = {
 		"social.nuova_scheda": "opens in a new tab",
 		"btn.scopri_collezioni": "Explore the collections",
 		"btn.la_mia_storia": "My story",
+		"hero.claim": "From the earth to tangible emotions, one piece at a time.",
 	},
 } as const;
 

@@ -58,6 +58,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		top: 0;
 		z-index: 30;
 		background: var(--header-bg);
+		color: var(--argilla-cruda);
 		backdrop-filter: saturate(1.4) blur(14px);
 		-webkit-backdrop-filter: saturate(1.4) blur(14px);
 		border-bottom: 1px solid transparent;
@@ -77,7 +78,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 	}
 
 	header.small {
-		border-color: var(--ingobbio);
+		border-color: rgba(254, 248, 236, 0.18);
 	}
 
 	.logo {
@@ -89,6 +90,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		height: 34px;
 		width: auto;
 		transition: height 0.35s;
+		filter: brightness(0) invert(0.92);
 	}
 
 	header.small .logo img {
@@ -112,7 +114,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 	}
 
 	nav.main a:hover {
-		background: var(--biscotto);
+		background: rgba(254, 248, 236, 0.14);
 	}
 
 	.tools {
@@ -134,7 +136,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 	}
 
 	.icon:hover {
-		background: var(--biscotto);
+		background: rgba(254, 248, 236, 0.14);
 	}
 
 	.icon svg {
@@ -149,7 +151,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 
 	.lang {
 		display: flex;
-		border: 1.5px solid var(--ingobbio);
+		border: 1.5px solid rgba(254, 248, 236, 0.3);
 		border-radius: 12px;
 		overflow: hidden;
 	}
@@ -164,7 +166,7 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 		cursor: pointer;
 		font-size: var(--text-sm);
 		font-weight: 600;
-		color: var(--colore-testo-muto);
+		color: rgba(254, 248, 236, 0.75);
 		text-decoration: none;
 	}
 
@@ -193,9 +195,9 @@ const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 			left: 0;
 			right: 0;
 			flex-direction: column;
-			background: var(--argilla-cruda);
+			background: var(--mogano);
 			padding: 12px max(16px, 4vw) 20px;
-			border-bottom: 1px solid var(--ingobbio);
+			border-bottom: 1px solid rgba(254, 248, 236, 0.18);
 		}
 
 		nav.main.open a {
