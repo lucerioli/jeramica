@@ -1,0 +1,124 @@
+---
+import { type Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = lang === "it" ? "" : "/en";
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="wrap">
+		<div class="brand">
+			<img class="fl" src="/logo_bianco.svg" alt="Jeramica" />
+			<p>{t("footer.payoff")}</p>
+		</div>
+		<div>
+			<h4>{t("footer.col_collezioni")}</h4>
+			<ul>
+				<li><a href={`${base}/collezioni#casa`}>{t("footer.collezione_casa")}</a></li>
+				<li><a href={`${base}/collezioni#gioielli`}>{t("footer.collezione_gioielli")}</a></li>
+				<li><a href={`${base}/collezioni#natale`}>{t("footer.collezione_natale")}</a></li>
+			</ul>
+		</div>
+		<div>
+			<h4>{t("footer.col_jeramica")}</h4>
+			<ul>
+				<li><a href={`${base}/storia`}>{t("nav.storia")}</a></li>
+				<li><a href={`${base}/processo`}>{t("nav.processo")}</a></li>
+				<li><a href={`${base}/su-misura`}>{t("nav.sumisura")}</a></li>
+				<li><a href={`${base}/dove-trovarmi`}>{t("nav.dove")}</a></li>
+			</ul>
+		</div>
+		<div>
+			<h4>{t("footer.col_servizio")}</h4>
+			<ul>
+				<li><a href={`${base}/ordinazioni-e-spedizioni`}>{t("footer.ordinazioni")}</a></li>
+				<li><a href={`${base}/domande-frequenti`}>{t("footer.faq")}</a></li>
+				<li><a href={`${base}/privacy`}>{t("footer.privacy")}</a></li>
+				<li><a href={`${base}/cookie`}>{t("footer.cookie")}</a></li>
+			</ul>
+		</div>
+		<div>
+			<h4>{t("footer.col_seguimi")}</h4>
+			<ul>
+				<li><a href="mailto:hello@jeramica.it">hello@jeramica.it</a></li>
+			</ul>
+		</div>
+		<div class="base">
+			<span>{t("footer.copyright").replace("2026", String(year))}</span>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		background-color: var(--mogano);
+		background-image: var(--grain);
+		color: var(--colore-su-mogano);
+	}
+
+	footer .wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+		gap: var(--space-7);
+		padding-block: var(--space-9) var(--space-6);
+	}
+
+	.brand p {
+		max-width: 34ch;
+		opacity: 0.85;
+	}
+
+	footer h4 {
+		margin: 0 0 var(--space-2);
+		font-size: var(--text-sm);
+		color: var(--argilla-cruda);
+	}
+
+	footer ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+		font-size: var(--text-md);
+	}
+
+	footer a {
+		text-decoration: none;
+		opacity: 0.85;
+	}
+
+	footer a:hover {
+		opacity: 1;
+	}
+
+	footer .base {
+		grid-column: 1 / -1;
+		border-top: 1px solid rgba(254, 248, 236, 0.15);
+		padding-top: var(--space-4);
+		font-size: var(--text-xs);
+		opacity: 0.7;
+	}
+
+	.fl {
+		width: 180px;
+		margin-bottom: var(--space-4);
+	}
+
+	@media (max-width: 760px) {
+		footer .wrap {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		footer .wrap > div:first-child {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

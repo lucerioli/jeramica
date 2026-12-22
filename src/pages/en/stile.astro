@@ -1,0 +1,199 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Button from "../../components/Button.astro";
+import Slab from "../../components/Slab.astro";
+import Badge from "../../components/Badge.astro";
+import Chip from "../../components/Chip.astro";
+import Accordion from "../../components/Accordion.astro";
+
+const colori = [
+	{ nome: "argilla-cruda", var: "--argilla-cruda" },
+	{ nome: "biscotto", var: "--biscotto" },
+	{ nome: "ingobbio", var: "--ingobbio" },
+	{ nome: "terra", var: "--terra" },
+	{ nome: "mogano", var: "--mogano" },
+	{ nome: "smalto-blu", var: "--smalto-blu" },
+	{ nome: "smalto-bronzo", var: "--smalto-bronzo" },
+];
+
+const scalaTesto = ["xs", "sm", "base", "md", "lg", "xl", "2xl", "3xl", "4xl"];
+const spaziature = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+---
+
+<Layout lang="en" title="Style — Jeramica" description="Internal style guide." noindex>
+	<main class="wrap band">
+		<h1>Style guide</h1>
+		<p class="lead">Jeramica's materico design system: tokens, typography and base components.</p>
+
+		<section class="band">
+			<h2>Colours</h2>
+			<div class="swatches">
+				{colori.map((c) => (
+					<div class="swatch">
+						<div class="chip-color" style={`background:var(${c.var})`}></div>
+						<span>{c.nome}</span>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="band alt">
+			<div class="wrap">
+				<h2>Typography</h2>
+				{scalaTesto.map((t) => (
+					<p style={`font-size:var(--text-${t});margin-bottom:12px`}>
+						text-{t} — From the earth to tangible emotions, one piece at a time.
+					</p>
+				))}
+			</div>
+		</section>
+
+		<section class="band">
+			<h2>Spacing</h2>
+			<div class="spaces">
+				{spaziature.map((s) => (
+					<div class="space-row">
+						<span>space-{s}</span>
+						<div class="space-bar" style={`width:var(--space-${s})`}></div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="band alt">
+			<div class="wrap">
+				<h2>Buttons</h2>
+				<div class="row">
+					<Button>Solid</Button>
+					<Button variant="ghost">Ghost</Button>
+					<Button variant="light">Light</Button>
+					<Button variant="light-ghost" class="on-dark">Light ghost</Button>
+				</div>
+			</div>
+		</section>
+
+		<section class="band">
+			<h2>Slab (bento card)</h2>
+			<div class="bento">
+				<Slab><h3>Home</h3></Slab>
+				<Slab alt wide><h3>Jewellery</h3></Slab>
+				<Slab><h3>Christmas</h3></Slab>
+			</div>
+		</section>
+
+		<section class="band alt">
+			<div class="wrap">
+				<h2>Badge</h2>
+				<div class="row">
+					<Badge>Standard</Badge>
+					<Badge variant="unico">One of a kind</Badge>
+					<Badge variant="ultimi">Last pieces</Badge>
+					<Badge variant="out">Sold out</Badge>
+				</div>
+			</div>
+		</section>
+
+		<section class="band">
+			<h2>Chip</h2>
+			<div class="row">
+				<Chip active>All</Chip>
+				<Chip dotColor="var(--terra)">Home</Chip>
+				<Chip dotColor="var(--smalto-blu)">Jewellery</Chip>
+			</div>
+		</section>
+
+		<section class="band alt">
+			<div class="wrap narrow">
+				<h2>Accordion</h2>
+				<Accordion summary="How each piece is made">
+					<p>Every piece is handmade, thrown or slab-built, and carries the marks of that process.</p>
+				</Accordion>
+				<Accordion summary="Shipping">
+					<p>I ship carefully across Italy and Europe.</p>
+				</Accordion>
+			</div>
+		</section>
+
+		<section class="band">
+			<h2>Animations</h2>
+			<div class="reveal">
+				<Slab><h3>Entrance (reveal)</h3></Slab>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+	}
+
+	.swatch {
+		display: grid;
+		gap: var(--space-2);
+		justify-items: center;
+		font-size: var(--text-xs);
+	}
+
+	.chip-color {
+		width: 72px;
+		height: 72px;
+		border-radius: var(--radius-slab);
+		box-shadow: var(--shadow-soft);
+		border: 1px solid var(--ingobbio);
+	}
+
+	.spaces {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.space-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+
+	.space-row span {
+		width: 90px;
+		font-size: var(--text-sm);
+		color: var(--colore-testo-muto);
+	}
+
+	.space-bar {
+		height: 14px;
+		background: var(--terra);
+		border-radius: 4px;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		align-items: center;
+	}
+
+	.on-dark {
+		background: var(--mogano);
+		padding: var(--space-2);
+		border-radius: 10px;
+	}
+
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.narrow {
+		max-width: 640px;
+	}
+
+	@media (max-width: 760px) {
+		.bento {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

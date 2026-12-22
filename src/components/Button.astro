@@ -1,0 +1,83 @@
+---
+interface Props {
+	href?: string;
+	variant?: "solid" | "ghost" | "light" | "light-ghost";
+	type?: "button" | "submit" | "reset";
+	class?: string;
+}
+
+const { href, variant = "solid", type = "button", class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+	href={href}
+	type={href ? undefined : type}
+	class:list={["btn", variant, className]}
+	{...rest}
+>
+	<slot />
+</Tag>
+
+<style>
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		min-height: 46px;
+		padding: 10px 22px;
+		border: 1.5px solid var(--terra);
+		background: var(--terra);
+		color: var(--colore-su-terra);
+		border-radius: var(--radius-btn);
+		font-weight: 600;
+		font-size: var(--text-base);
+		text-decoration: none;
+		cursor: pointer;
+		transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+		box-shadow: 0 2px 0 rgba(53, 25, 17, 0.25);
+	}
+
+	.btn:hover {
+		background: var(--mogano);
+		border-color: var(--mogano);
+	}
+
+	.btn:active {
+		transform: translateY(1px);
+		box-shadow: none;
+	}
+
+	.btn.ghost {
+		background: transparent;
+		color: var(--terra);
+	}
+
+	.btn.ghost:hover {
+		background: var(--terra);
+		color: var(--colore-su-terra);
+	}
+
+	.btn.light {
+		background: var(--argilla-cruda);
+		color: var(--terra);
+		border-color: var(--argilla-cruda);
+	}
+
+	.btn.light:hover {
+		background: var(--biscotto);
+		border-color: var(--biscotto);
+	}
+
+	.btn.light-ghost {
+		background: transparent;
+		color: var(--argilla-cruda);
+		border-color: var(--argilla-cruda);
+	}
+
+	.btn.light-ghost:hover {
+		background: var(--argilla-cruda);
+		color: var(--terra);
+	}
+</style>

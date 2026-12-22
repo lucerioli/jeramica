@@ -1,0 +1,61 @@
+:root {
+	/* colori */
+	--argilla-cruda: #fef8ec;
+	--biscotto: #f1e4d1;
+	--ingobbio: #e4d2bc;
+	--terra: #5f230a;
+	--mogano: #351911;
+	--smalto-blu: #7695ca;
+	--smalto-bronzo: #c65527;
+
+	/* ruoli derivati */
+	--colore-testo: var(--mogano);
+	--colore-testo-muto: #7d665a;
+	--colore-su-terra: var(--argilla-cruda);
+	--colore-su-mogano: var(--biscotto);
+	--colore-focus: var(--smalto-blu);
+	--header-bg: rgba(254, 248, 236, 0.78);
+
+	/* spaziature, base 4px */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-7: 32px;
+	--space-8: 40px;
+	--space-9: 56px;
+	--space-10: 72px;
+	--space-11: 96px;
+
+	/* scala tipografica fluida */
+	--text-xs: 0.8125rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-md: 1.125rem;
+	--text-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+	--text-xl: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+	--text-2xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+	--text-3xl: clamp(1.875rem, 1.1rem + 3.2vw, 2.875rem);
+	--text-4xl: clamp(2.125rem, 1.3rem + 3.6vw, 3rem);
+
+	/* raggi asimmetrici "materici" */
+	--radius-btn: 14px 18px 15px 20px / 18px 14px 20px 15px;
+	--radius-slab: 22px 26px 20px 28px / 26px 20px 28px 22px;
+	--radius-slab-alt: 26px 20px 28px 22px / 20px 28px 22px 26px;
+	--radius-chip: 20px 16px 22px 18px;
+	--radius-field: 12px 14px 11px 15px;
+	--radius-badge: 10px 12px 9px 13px;
+
+	/* ombre */
+	--shadow-soft: 0 14px 30px -18px rgba(53, 25, 17, 0.45);
+	--shadow-lift: 0 24px 40px -20px rgba(53, 25, 17, 0.55);
+
+	/* grana d'argilla leggerissima, rumore SVG inline */
+	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .21 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+	/* animazioni */
+	--ease-materico: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--durata-entrata: 600ms;
+}

@@ -1,0 +1,39 @@
+---
+interface Props {
+	variant?: "default" | "unico" | "ultimi" | "out";
+	class?: string;
+}
+
+const { variant = "default", class: className } = Astro.props;
+---
+
+<span class:list={["badge", variant, className]}>
+	<slot />
+</span>
+
+<style>
+	.badge {
+		display: inline-flex;
+		font-size: var(--text-xs);
+		font-weight: 600;
+		padding: 4px 10px;
+		border-radius: var(--radius-badge);
+		background: var(--argilla-cruda);
+		color: var(--mogano);
+	}
+
+	.badge.unico {
+		background: var(--smalto-bronzo);
+		color: #fff;
+	}
+
+	.badge.ultimi {
+		background: var(--smalto-blu);
+		color: #fff;
+	}
+
+	.badge.out {
+		background: var(--mogano);
+		color: var(--argilla-cruda);
+	}
+</style>

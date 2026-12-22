@@ -1,0 +1,52 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import type { Lang } from "../i18n/ui";
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description: string;
+	lang: Lang;
+	noindex?: boolean;
+	ogImage?: string;
+}
+
+const { title, description, lang, noindex = false, ogImage = "/logo_bianco.svg" } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const pathWithoutLang = lang === "en" ? currentPath.replace(/^\/en/, "") || "/" : currentPath;
+const hrefIt = pathWithoutLang;
+const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
+const ogLocale = lang === "it" ? "it_IT" : "en_US";
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+		<link rel="alternate" hreflang="it" href={hrefIt} />
+		<link rel="alternate" hreflang="en" href={hrefEn} />
+		<link rel="alternate" hreflang="x-default" href={hrefIt} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:image" content={ogImage} />
+	</head>
+	<body>
+		<Header lang={lang} />
+		<slot />
+		<Footer lang={lang} />
+		<script src="../scripts/reveal.js"></script>
+	</body>
+</html>

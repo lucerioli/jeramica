@@ -1,0 +1,206 @@
+---
+import { languages, type Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = lang === "it" ? "" : "/en";
+
+const navItems = [
+	{ href: `${base}/collezioni`, label: t("nav.collezioni") },
+	{ href: `${base}/storia`, label: t("nav.storia") },
+	{ href: `${base}/processo`, label: t("nav.processo") },
+	{ href: `${base}/su-misura`, label: t("nav.sumisura") },
+	{ href: `${base}/dove-trovarmi`, label: t("nav.dove") },
+];
+
+const currentPath = Astro.url.pathname;
+const pathWithoutLang = lang === "en" ? currentPath.replace(/^\/en/, "") || "/" : currentPath;
+const hrefIt = pathWithoutLang;
+const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
+---
+
+<header id="site-header">
+	<div class="wrap">
+		<a class="logo" href={`${base}/`} aria-label="Jeramica, home">
+			<img src="/intestazione.svg" alt="Jeramica" />
+		</a>
+		<nav class="main" id="main-nav" aria-label="Navigazione principale">
+			{navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+		</nav>
+		<div class="tools">
+			<div class="lang" role="group" aria-label={t("lang.cambia")}>
+				<a href={hrefIt} class:list={{ on: lang === "it" }}>{languages.it}</a>
+				<a href={hrefEn} class:list={{ on: lang === "en" }}>{languages.en}</a>
+			</div>
+			<button
+				class="icon"
+				id="menu-btn"
+				aria-label={t("nav.apri_menu")}
+				aria-expanded="false"
+				aria-controls="main-nav"
+			>
+				<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<script src="../scripts/header.js"></script>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		background: var(--header-bg);
+		backdrop-filter: saturate(1.4) blur(14px);
+		-webkit-backdrop-filter: saturate(1.4) blur(14px);
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.3s;
+	}
+
+	header .wrap {
+		display: flex;
+		align-items: center;
+		gap: var(--space-5);
+		height: 76px;
+		transition: height 0.35s;
+	}
+
+	header.small .wrap {
+		height: 56px;
+	}
+
+	header.small {
+		border-color: var(--ingobbio);
+	}
+
+	.logo {
+		flex: none;
+		display: block;
+	}
+
+	.logo img {
+		height: 34px;
+		width: auto;
+		transition: height 0.35s;
+	}
+
+	header.small .logo img {
+		height: 26px;
+	}
+
+	nav.main {
+		display: flex;
+		gap: 4px;
+		margin-inline: auto;
+		flex-wrap: nowrap;
+	}
+
+	nav.main a {
+		text-decoration: none;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		padding: 8px 12px;
+		border-radius: 10px;
+		white-space: nowrap;
+	}
+
+	nav.main a:hover {
+		background: var(--biscotto);
+	}
+
+	.tools {
+		display: flex;
+		gap: 6px;
+		align-items: center;
+		margin-left: auto;
+	}
+
+	.icon {
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border: 0;
+		background: none;
+		border-radius: 12px;
+		cursor: pointer;
+	}
+
+	.icon:hover {
+		background: var(--biscotto);
+	}
+
+	.icon svg {
+		width: 22px;
+		height: 22px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.lang {
+		display: flex;
+		border: 1.5px solid var(--ingobbio);
+		border-radius: 12px;
+		overflow: hidden;
+	}
+
+	.lang a {
+		border: 0;
+		background: none;
+		padding: 0 10px;
+		height: 36px;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--colore-testo-muto);
+		text-decoration: none;
+	}
+
+	.lang a.on {
+		background: var(--terra);
+		color: var(--colore-su-terra);
+	}
+
+	#menu-btn {
+		display: none;
+	}
+
+	@media (max-width: 1020px) {
+		nav.main {
+			display: none;
+		}
+
+		#menu-btn {
+			display: grid;
+		}
+
+		nav.main.open {
+			display: flex;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			background: var(--argilla-cruda);
+			padding: 12px max(16px, 4vw) 20px;
+			border-bottom: 1px solid var(--ingobbio);
+		}
+
+		nav.main.open a {
+			font-size: var(--text-md);
+			padding: 12px;
+		}
+	}
+</style>

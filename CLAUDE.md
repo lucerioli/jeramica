@@ -26,8 +26,8 @@ Messaggio generale: "pezzi unici fatti a mano". Ogni pezzo ha piccole variazioni
   - mogano `#351911` (al posto del nero)
   - smalto-blu `#7695CA`
   - smalto-bronzo `#C65527`
-- Font Geist installato nel sito (titoli bold, titoletti semibold, testo regular).
-- Earth Tone solo per la classe `.display`, mai nei testi lunghi.
+- Font Geist self-hosted (pacchetto npm `geist`, nessun Google Fonts): titoli bold, titoletti semibold, testo regular. Anche le citazioni usano Geist.
+- Earth Tone compare solo dentro il logo SVG: non è installato come web font, non esiste una classe `.display`.
 
 ## Collezioni
 - Al lancio: Casa, Gioielli, Natale.

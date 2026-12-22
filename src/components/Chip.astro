@@ -1,0 +1,43 @@
+---
+interface Props {
+	active?: boolean;
+	dotColor?: string;
+	class?: string;
+}
+
+const { active = false, dotColor, class: className } = Astro.props;
+---
+
+<button type="button" aria-pressed={active} class:list={["chip", { on: active }, className]}>
+	{dotColor && <span class="dot" style={{ background: dotColor }}></span>}
+	<slot />
+</button>
+
+<style>
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		padding: 6px 16px;
+		border: 1.5px solid var(--ingobbio);
+		border-radius: var(--radius-chip);
+		background: var(--argilla-cruda);
+		cursor: pointer;
+		font-weight: 500;
+		font-size: var(--text-md);
+	}
+
+	.chip.on {
+		background: var(--terra);
+		border-color: var(--terra);
+		color: var(--colore-su-terra);
+	}
+
+	.dot {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		margin-right: var(--space-2);
+	}
+</style>

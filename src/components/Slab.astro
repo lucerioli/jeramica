@@ -1,0 +1,60 @@
+---
+interface Props {
+	href?: string;
+	wide?: boolean;
+	tall?: boolean;
+	alt?: boolean;
+	class?: string;
+}
+
+const { href, wide = false, tall = false, alt = false, class: className } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+	href={href}
+	class:list={["slab", { w2: wide, h2: tall, "alt-radius": alt }, className]}
+>
+	<slot />
+</Tag>
+
+<style>
+	.slab {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: var(--space-6);
+		text-decoration: none;
+		color: inherit;
+		overflow: hidden;
+		background: var(--ingobbio);
+		box-shadow: var(--shadow-soft);
+		transition: transform 0.4s var(--ease-materico), box-shadow 0.4s;
+		border-radius: var(--radius-slab);
+		min-height: 200px;
+	}
+
+	.slab.alt-radius {
+		border-radius: var(--radius-slab-alt);
+	}
+
+	.slab:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lift);
+	}
+
+	.slab.w2 {
+		grid-column: span 2;
+	}
+
+	.slab.h2 {
+		grid-row: span 2;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.slab:hover {
+			transform: none;
+		}
+	}
+</style>

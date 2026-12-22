@@ -1,33 +1,80 @@
 ---
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="it">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Jeramica</title>
-	</head>
-	<body>
-		<main>
-			<img src="/logo_bianco.svg" alt="Jeramica" width="200" />
+<Layout
+	lang="it"
+	title="Jeramica"
+	description="Ceramiche fatte a mano da Jessica Mori in Lunigiana."
+>
+	<section class="hero">
+		<video
+			class="hero-video"
+			autoplay
+			muted
+			loop
+			playsinline
+			poster="/video/hero-tornio-poster.jpg"
+		>
+			<source src="/video/hero-tornio.mp4" type="video/mp4" />
+		</video>
+		<img class="hero-poster" src="/video/hero-tornio-poster.jpg" alt="" />
+		<div class="veil"></div>
+		<div class="content">
+			<img src="/logo_bianco.svg" alt="Jeramica" class="logo-hero" />
 			<p>Sito in costruzione.</p>
-		</main>
-		<style>
-			body {
-				display: flex;
-				min-height: 100vh;
-				align-items: center;
-				justify-content: center;
-				background: #351911;
-				margin: 0;
-			}
-			main {
-				text-align: center;
-				color: #fef8ec;
-				font-family: system-ui, sans-serif;
-			}
-		</style>
-	</body>
-</html>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: calc(100vh - 76px);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: #2b1a12;
+	}
+
+	.hero-video,
+	.hero-poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-poster {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-video {
+			display: none;
+		}
+
+		.hero-poster {
+			display: block;
+		}
+	}
+
+	.veil {
+		position: absolute;
+		inset: 0;
+		background: rgba(53, 25, 17, 0.35);
+	}
+
+	.content {
+		position: relative;
+		z-index: 1;
+		text-align: center;
+		color: var(--argilla-cruda);
+	}
+
+	.logo-hero {
+		width: min(280px, 60vw);
+		margin-inline: auto;
+	}
+</style>

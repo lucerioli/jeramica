@@ -1,0 +1,80 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+	lang="en"
+	title="Jeramica"
+	description="Handmade ceramics by Jessica Mori from Lunigiana, Italy."
+>
+	<section class="hero">
+		<video
+			class="hero-video"
+			autoplay
+			muted
+			loop
+			playsinline
+			poster="/video/hero-tornio-poster.jpg"
+		>
+			<source src="/video/hero-tornio.mp4" type="video/mp4" />
+		</video>
+		<img class="hero-poster" src="/video/hero-tornio-poster.jpg" alt="" />
+		<div class="veil"></div>
+		<div class="content">
+			<img src="/logo_bianco.svg" alt="Jeramica" class="logo-hero" />
+			<p>Site under construction.</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: calc(100vh - 76px);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: #2b1a12;
+	}
+
+	.hero-video,
+	.hero-poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-poster {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-video {
+			display: none;
+		}
+
+		.hero-poster {
+			display: block;
+		}
+	}
+
+	.veil {
+		position: absolute;
+		inset: 0;
+		background: rgba(53, 25, 17, 0.35);
+	}
+
+	.content {
+		position: relative;
+		z-index: 1;
+		text-align: center;
+		color: var(--argilla-cruda);
+	}
+
+	.logo-hero {
+		width: min(280px, 60vw);
+		margin-inline: auto;
+	}
+</style>

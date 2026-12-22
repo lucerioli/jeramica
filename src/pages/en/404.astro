@@ -1,0 +1,28 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout lang="en" title="Page not found — Jeramica" description="This page does not exist." noindex>
+	<main class="error wrap band">
+		<img src="/intestazione.svg" alt="Jeramica" width="160" />
+		<h1>404</h1>
+		<p class="lead">This page does not exist.</p>
+		<a href="/en/">Back to home</a>
+	</main>
+</Layout>
+
+<style>
+	.error {
+		min-height: 50vh;
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: var(--space-4);
+		text-align: center;
+	}
+
+	.error a {
+		color: var(--smalto-bronzo);
+		font-weight: 600;
+	}
+</style>
