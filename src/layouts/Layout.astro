@@ -19,6 +19,17 @@ const pathWithoutLang = lang === "en" ? currentPath.replace(/^\/en/, "") || "/" 
 const hrefIt = pathWithoutLang;
 const hrefEn = `/en${pathWithoutLang === "/" ? "/" : pathWithoutLang}`;
 const ogLocale = lang === "it" ? "it_IT" : "en_US";
+
+const absoluteUrl = (path: string) => new URL(path, Astro.site).toString();
+const canonicalUrl = absoluteUrl(currentPath);
+const hrefItAbs = absoluteUrl(hrefIt);
+const hrefEnAbs = absoluteUrl(hrefEn);
+const ogImageAbs = absoluteUrl(ogImage);
+
+// finché il sito di prova (prova.jeramica.it) è online, PUBLIC_NOINDEX=true
+// (impostato nel workflow di deploy) blocca l'indicizzazione su tutte le pagine
+const globalNoindex = import.meta.env.PUBLIC_NOINDEX === "true";
+const shouldNoindex = noindex || globalNoindex;
 ---
 
 <!doctype html>
@@ -31,17 +42,19 @@ const ogLocale = lang === "it" ? "it_IT" : "en_US";
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		{shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
 
-		<link rel="alternate" hreflang="it" href={hrefIt} />
-		<link rel="alternate" hreflang="en" href={hrefEn} />
-		<link rel="alternate" hreflang="x-default" href={hrefIt} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="it" href={hrefItAbs} />
+		<link rel="alternate" hreflang="en" href={hrefEnAbs} />
+		<link rel="alternate" hreflang="x-default" href={hrefItAbs} />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:locale" content={ogLocale} />
-		<meta property="og:image" content={ogImage} />
+		<meta property="og:image" content={ogImageAbs} />
+		<meta property="og:url" content={canonicalUrl} />
 	</head>
 	<body>
 		<Header lang={lang} />

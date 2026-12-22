@@ -10,6 +10,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const base = lang === "it" ? "" : "/en";
 const year = new Date().getFullYear();
+
+const social = [
+	{ name: "Instagram", href: "https://www.instagram.com/jeramica_/" },
+	{ name: "Facebook", href: "https://www.facebook.com/profile.php?id=100005363474824" },
+	{ name: "TikTok", href: "https://www.tiktok.com/@jeramica_" },
+];
 ---
 
 <footer>
@@ -47,8 +53,39 @@ const year = new Date().getFullYear();
 		<div>
 			<h4>{t("footer.col_seguimi")}</h4>
 			<ul>
-				<li><a href="mailto:hello@jeramica.it">hello@jeramica.it</a></li>
+				<li><a href="mailto:info@jeramica.it">info@jeramica.it</a></li>
 			</ul>
+			<div class="social">
+				{social.map((s) => (
+					<a
+						href={s.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="social-icon"
+						aria-label={`${s.name} (${t("social.nuova_scheda")})`}
+					>
+						{s.name === "Instagram" && (
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<rect x="3" y="3" width="18" height="18" rx="5"></rect>
+								<circle cx="12" cy="12" r="4.2"></circle>
+								<circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+							</svg>
+						)}
+						{s.name === "Facebook" && (
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<circle cx="12" cy="12" r="9"></circle>
+								<path d="M13.5 21v-7h2.2l.3-2.7h-2.5V9.6c0-.8.2-1.3 1.4-1.3h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H9v2.7h2.1v7"></path>
+							</svg>
+						)}
+						{s.name === "TikTok" && (
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M14 4v9.6a2.8 2.8 0 1 1-2-2.7"></path>
+								<path d="M14 4c.3 2 1.8 3.5 4 3.8"></path>
+							</svg>
+						)}
+					</a>
+				))}
+			</div>
 		</div>
 		<div class="base">
 			<span>{t("footer.copyright").replace("2026", String(year))}</span>
@@ -110,6 +147,37 @@ const year = new Date().getFullYear();
 	.fl {
 		width: 180px;
 		margin-bottom: var(--space-4);
+	}
+
+	.social {
+		display: flex;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+	}
+
+	.social-icon {
+		width: 38px;
+		height: 38px;
+		display: grid;
+		place-items: center;
+		border: 1.5px solid rgba(254, 248, 236, 0.3);
+		border-radius: 12px 14px 11px 15px;
+		opacity: 1;
+	}
+
+	.social-icon:hover {
+		background: rgba(254, 248, 236, 0.1);
+		border-color: rgba(254, 248, 236, 0.5);
+	}
+
+	.social-icon svg {
+		width: 19px;
+		height: 19px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
 	@media (max-width: 760px) {

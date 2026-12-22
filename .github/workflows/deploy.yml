@@ -21,6 +21,10 @@ jobs:
         run: npm ci
 
       - name: Build
+        # Sito di prova (prova.jeramica.it): non deve finire su Google.
+        # Al lancio su public_html, rimuovere questa riga (o portarla a "false").
+        env:
+          PUBLIC_NOINDEX: "true"
         run: npm run build
 
       - name: Deploy via FTP
