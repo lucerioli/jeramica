@@ -1,0 +1,84 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const passi = [
+	{ nome: t("processo.progettazione_nome"), testo: t("processo.progettazione_testo") },
+	{ nome: t("processo.modellatura_nome"), testo: t("processo.modellatura_testo") },
+	{ nome: t("processo.smaltatura_nome"), testo: t("processo.smaltatura_testo") },
+	{ nome: t("processo.cottura_nome"), testo: t("processo.cottura_testo") },
+];
+---
+
+<section class="band alt">
+	<div class="wrap">
+		<h2 class="reveal">{t("processo.titolo")}</h2>
+		<div class="steps">
+			{passi.map((p, i) => (
+				<div class="step reveal">
+					<span class="num">{i + 1}</span>
+					<h3>{p.nome}</h3>
+					<p>{p.testo}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	h2 {
+		margin-bottom: var(--space-6);
+	}
+
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.step {
+		background: var(--argilla-cruda);
+		border-radius: var(--radius-slab);
+		padding: var(--space-5);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.num {
+		display: inline-grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		background: var(--terra);
+		color: var(--colore-su-terra);
+		font-weight: 700;
+		font-size: var(--text-sm);
+		margin-bottom: var(--space-3);
+	}
+
+	.step p {
+		color: var(--colore-testo-muto);
+		margin-top: var(--space-2);
+	}
+
+	@media (max-width: 900px) {
+		.steps {
+			display: flex;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			padding-bottom: var(--space-2);
+		}
+
+		.step {
+			flex: 0 0 min(78%, 300px);
+			scroll-snap-align: start;
+		}
+	}
+</style>

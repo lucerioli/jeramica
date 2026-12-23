@@ -1,0 +1,31 @@
+---
+import { useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+	lang: Lang;
+	class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class:list={["placeholder-foto", className]}>
+	<span>{t("evidenza.foto_in_arrivo")}</span>
+</div>
+
+<style>
+	.placeholder-foto {
+		width: 100%;
+		height: 100%;
+		display: grid;
+		place-items: center;
+		background: var(--biscotto);
+		color: var(--colore-testo-muto);
+		font-size: var(--text-sm);
+		font-weight: 500;
+		text-align: center;
+		padding: var(--space-3);
+	}
+</style>

@@ -41,6 +41,10 @@ Messaggio generale: "pezzi unici fatti a mano". Ogni pezzo ha piccole variazioni
 - Formspree, endpoint `https://formspree.io/f/xyegwloz`.
 - Campo nascosto "tipo" per distinguere ordinazione, su misura, contatto.
 
+## Newsletter
+- Flag `SHOW_NEWSLETTER=false` in `src/config.ts`. Form senza invio per ora.
+- Verrà collegata a Brevo a gennaio 2027.
+
 ## Pagina Workshop
 - Esiste ma esclusa da menu, sitemap e build pubblica (flag `SHOW_WORKSHOP=false`).
 

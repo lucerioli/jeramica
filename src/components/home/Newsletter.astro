@@ -1,0 +1,70 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+import Button from "../Button.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="band newsletter">
+	<div class="wrap reveal">
+		<h2>{t("newsletter.titolo")}</h2>
+		<p class="lead">{t("newsletter.frase")}</p>
+		<!-- TODO: collegare a Brevo (gennaio 2027), per ora il form non invia nulla -->
+		<form id="newsletter-form">
+			<label class="sr-only" for="newsletter-email">{t("newsletter.email_label")}</label>
+			<input
+				type="email"
+				id="newsletter-email"
+				name="email"
+				required
+				placeholder={t("newsletter.email_label")}
+			/>
+			<label class="consenso">
+				<input type="checkbox" name="consenso" required />
+				<span>{t("newsletter.consenso")}</span>
+			</label>
+			<Button type="submit">{t("newsletter.bottone")}</Button>
+		</form>
+	</div>
+</section>
+
+<script src="../../scripts/newsletter.js"></script>
+
+<style>
+	.wrap {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.lead {
+		margin-bottom: var(--space-4);
+	}
+
+	form {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 420px;
+	}
+
+	.consenso {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		font-size: var(--text-sm);
+		font-weight: 400;
+		color: var(--colore-testo-muto);
+	}
+
+	.consenso input {
+		width: 18px;
+		height: 18px;
+		min-height: 0;
+		margin-top: 2px;
+	}
+</style>

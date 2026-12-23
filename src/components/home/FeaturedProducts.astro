@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+import { getProdottiInEvidenza } from "../../lib/content";
+import { formatPrezzo } from "../../lib/format";
+import PlaceholderFoto from "../PlaceholderFoto.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const prodotti = await getProdottiInEvidenza(8);
+---
+
+{
+	prodotti.length > 0 && (
+		<section class="band">
+			<div class="wrap">
+				<h2 class="reveal">{t("evidenza.titolo")}</h2>
+				<div class="grid">
+					{prodotti.map((p) => (
+						<div class="card reveal">
+							<div class="ph">
+								{p.data.foto ? (
+									<Image src={p.data.foto} alt={lang === "it" ? p.data.nome : p.data.nome_en} width={400} height={500} />
+								) : (
+									<PlaceholderFoto lang={lang} />
+								)}
+							</div>
+							<h3>{lang === "it" ? p.data.nome : p.data.nome_en}</h3>
+							<div class="meta">
+								<span class:list={["avail", { warn: p.data.disponibilita === "su_ordinazione" }]}>
+									<i />
+									{t(`disponibilita.${p.data.disponibilita}`)}
+								</span>
+								<b>{formatPrezzo(p.data.prezzo, lang)}</b>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	h2 {
+		margin-bottom: var(--space-6);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+		gap: var(--space-6);
+	}
+
+	.card .ph {
+		aspect-ratio: 4 / 5;
+		border-radius: var(--radius-slab);
+		overflow: hidden;
+		background: var(--biscotto);
+		margin-bottom: var(--space-3);
+	}
+
+	.card .ph img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.card h3 {
+		font-size: var(--text-md);
+	}
+
+	.meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-1);
+		font-size: var(--text-sm);
+	}
+
+	.meta b {
+		color: var(--colore-testo);
+		font-weight: 600;
+	}
+
+	.avail {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--colore-testo-muto);
+	}
+
+	.avail i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #6c9a5a;
+	}
+
+	.avail.warn i {
+		background: var(--smalto-bronzo);
+	}
+</style>

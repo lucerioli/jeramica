@@ -1,7 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
+import Quote from "../components/home/Quote.astro";
+import ProcessStrip from "../components/home/ProcessStrip.astro";
+import FeaturedProducts from "../components/home/FeaturedProducts.astro";
+import CollectionsBento from "../components/home/CollectionsBento.astro";
+import BespokeStrip from "../components/home/BespokeStrip.astro";
+import NextEvent from "../components/home/NextEvent.astro";
+import Newsletter from "../components/home/Newsletter.astro";
 import { useTranslations } from "../i18n/utils";
+import { SHOW_NEWSLETTER } from "../config";
 
 const t = useTranslations("it");
 ---
@@ -32,6 +40,14 @@ const t = useTranslations("it");
 			</div>
 		</div>
 	</section>
+
+	<Quote lang="it" />
+	<ProcessStrip lang="it" />
+	<FeaturedProducts lang="it" />
+	<CollectionsBento lang="it" />
+	<BespokeStrip lang="it" />
+	<NextEvent lang="it" />
+	{SHOW_NEWSLETTER && <Newsletter lang="it" />}
 </Layout>
 
 <style>

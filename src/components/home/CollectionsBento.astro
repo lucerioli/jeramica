@@ -1,0 +1,100 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+import Slab from "../Slab.astro";
+import Button from "../Button.astro";
+import PlaceholderFoto from "../PlaceholderFoto.astro";
+import { COLLEZIONI } from "../../data/collezioni";
+import { contaProdottiPerCollezione } from "../../lib/content";
+import { formatPezzi } from "../../lib/format";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = lang === "it" ? "" : "/en";
+
+const nomi = {
+	casa: t("footer.collezione_casa"),
+	gioielli: t("footer.collezione_gioielli"),
+	natale: t("footer.collezione_natale"),
+};
+
+const dati = await Promise.all(
+	COLLEZIONI.map(async (c) => ({
+		...c,
+		nome: nomi[c.slug],
+		conteggio: await contaProdottiPerCollezione(c.slug),
+	}))
+);
+---
+
+<section class="band alt">
+	<div class="wrap">
+		<div class="head reveal">
+			<h2>{t("collezioni.titolo")}</h2>
+			<Button variant="ghost" href={`${base}/collezioni`}>{t("collezioni.vedi_tutto")}</Button>
+		</div>
+		<div class="bento">
+			{dati.map((c) => (
+				<Slab wide={c.big} tall={c.big} href={`${base}/collezioni#${c.slug}`} class="reveal">
+					<div class="bg-foto">
+						<PlaceholderFoto lang={lang} />
+					</div>
+					<div class="txt">
+						<h3>{c.nome}</h3>
+						<span>{formatPezzi(c.conteggio, lang)}</span>
+					</div>
+				</Slab>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--space-4);
+		flex-wrap: wrap;
+		margin-bottom: var(--space-6);
+	}
+
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-rows: minmax(200px, auto);
+		gap: var(--space-4);
+	}
+
+	.bg-foto {
+		position: absolute;
+		inset: 0;
+	}
+
+	.txt {
+		position: relative;
+		z-index: 1;
+		background: var(--header-bg-small);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		padding: var(--space-3) var(--space-4);
+		border-radius: 14px;
+		align-self: flex-start;
+	}
+
+	.txt span {
+		display: block;
+		font-size: var(--text-sm);
+		color: var(--colore-testo-muto);
+	}
+
+	@media (max-width: 760px) {
+		.bento {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>
