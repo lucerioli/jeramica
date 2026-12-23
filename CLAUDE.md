@@ -4,6 +4,10 @@ Sito di Jeramica, ceramiche fatte a mano da Jessica Mori in Lunigiana.
 Tono: prima persona, intimo, semplice (come i testi attuali).
 Messaggio generale: "pezzi unici fatti a mano". Ogni pezzo ha piccole variazioni.
 
+## Fonte dei testi
+- I testi vanno presi solo da `legacy/sito-attuale/` (il sito online oggi, testi veri di Jessica).
+- `legacy/sito-statico/` è una vecchia bozza con testi inventati: non va mai usata come fonte di copy.
+
 ## Stack
 - Astro statico, nessun framework JS lato client salvo piccoli script vanilla.
 

@@ -2,7 +2,7 @@
 import { useTranslations } from "../../i18n/utils";
 import type { Lang } from "../../i18n/ui";
 import { getProssimoEvento } from "../../lib/content";
-import Button from "../Button.astro";
+import EventCard from "../EventCard.astro";
 
 interface Props {
 	lang: Lang;
@@ -11,13 +11,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const evento = await getProssimoEvento();
-
-const giorno = evento?.data.data.getDate();
-const meseAnno = evento
-	? new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { month: "short", year: "numeric" }).format(
-			evento.data.data
-		)
-	: "";
 ---
 
 {
@@ -25,17 +18,8 @@ const meseAnno = evento
 		<section class="band alt">
 			<div class="wrap">
 				<span class="label reveal">{t("evento.label")}</span>
-				<div class="event reveal">
-					<div class="cal">
-						<b>{giorno}</b>
-						<span>{meseAnno}</span>
-					</div>
-					<h3>{evento.data.luogo}</h3>
-					{evento.data.link && (
-						<Button variant="ghost" href={evento.data.link} target="_blank" rel="noopener noreferrer">
-							{t("evento.cta")}
-						</Button>
-					)}
+				<div class="reveal">
+					<EventCard evento={evento} lang={lang} />
 				</div>
 			</div>
 		</section>
@@ -49,45 +33,5 @@ const meseAnno = evento
 		color: var(--smalto-bronzo);
 		margin-bottom: var(--space-4);
 		display: block;
-	}
-
-	.event {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		gap: var(--space-6);
-		align-items: center;
-		background: var(--argilla-cruda);
-		padding: var(--space-6);
-		border-radius: var(--radius-slab);
-		box-shadow: var(--shadow-soft);
-	}
-
-	.cal {
-		width: 96px;
-		text-align: center;
-		background: var(--terra);
-		color: var(--colore-su-terra);
-		border-radius: var(--radius-field);
-		padding: var(--space-3) var(--space-1);
-	}
-
-	.cal b {
-		display: block;
-		font-size: var(--text-xl);
-		line-height: 1;
-	}
-
-	.cal span {
-		font-size: var(--text-xs);
-	}
-
-	@media (max-width: 700px) {
-		.event {
-			grid-template-columns: auto minmax(0, 1fr);
-		}
-
-		.event :global(.btn) {
-			grid-column: 1 / -1;
-		}
 	}
 </style>

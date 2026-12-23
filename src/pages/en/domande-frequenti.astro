@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Accordion from "../../components/Accordion.astro";
+import { useTranslations } from "../../i18n/utils";
+import type { UiKey } from "../../i18n/ui";
+
+const lang = "en";
+const t = useTranslations(lang);
+
+const domande = [1, 2, 3, 4, 5] as const;
+---
+
+<Layout lang={lang} title="FAQ — Jeramica" description={t("faq.titolo")}>
+	<PageHeader eyebrow={t("faq.eyebrow")} titolo={t("faq.titolo")} />
+	<section class="band">
+		<div class="wrap narrow reveal">
+			{domande.map((n) => (
+				<Accordion summary={t(`faq.d${n}` as UiKey)}>
+					<p>{t(`faq.r${n}` as UiKey)}</p>
+				</Accordion>
+			))}
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.narrow {
+		max-width: 760px;
+	}
+</style>

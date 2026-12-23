@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
+import PrivacyConsent from "../components/PrivacyConsent.astro";
+import FormFeedback from "../components/FormFeedback.astro";
+import { useTranslations } from "../i18n/utils";
+import { SHOW_WORKSHOP } from "../config";
+
+const lang = "it";
+const t = useTranslations(lang);
+---
+
+{
+	!SHOW_WORKSHOP ? (
+		<Layout lang={lang} title="Pagina non trovata — Jeramica" description="Questa pagina non esiste." noindex>
+			<main class="error wrap band">
+				<img src="/intestazione.svg" alt="Jeramica" width="160" />
+				<h1>404</h1>
+				<p class="lead">Questa pagina non esiste.</p>
+				<a href="/">Torna alla home</a>
+			</main>
+		</Layout>
+	) : (
+		<Layout lang={lang} title="Workshop — Jeramica" description={t("workshop.intro")}>
+			<PageHeader eyebrow={t("workshop.eyebrow")} titolo={t("workshop.titolo")} />
+			<section class="band">
+				<div class="wrap narrow">
+					<span class="badge reveal">{t("workshop.stato")}</span>
+					<p class="reveal">{t("workshop.intro")}</p>
+
+					<form class="reveal" data-formspree action="https://formspree.io/f/xyegwloz" method="POST">
+						<label class="sr-only" for="workshop-email">{t("form.email")}</label>
+						<input
+							type="email"
+							id="workshop-email"
+							name="_replyto"
+							autocomplete="email"
+							required
+							placeholder={t("form.email")}
+						/>
+						<input type="hidden" name="tipo" value="workshop" />
+						<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+						<PrivacyConsent lang={lang} />
+						<Button type="submit">{t("workshop.invia")}</Button>
+					</form>
+					<FormFeedback lang={lang} />
+				</div>
+			</section>
+		</Layout>
+	)
+}
+
+<script src="../scripts/formspree-form.js"></script>
+
+<style>
+	.error {
+		min-height: 50vh;
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: var(--space-4);
+		text-align: center;
+	}
+
+	.error a {
+		color: var(--smalto-bronzo);
+		font-weight: 600;
+	}
+
+	.narrow {
+		max-width: 480px;
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.badge {
+		display: inline-flex;
+		align-self: start;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		padding: 4px 12px;
+		border-radius: var(--radius-badge);
+		background: var(--smalto-bronzo);
+		color: #fff;
+	}
+
+	form {
+		display: grid;
+		gap: var(--space-4);
+	}
+</style>

@@ -21,8 +21,13 @@ const eventi = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/eventi" }),
 	schema: ({ image }) =>
 		z.object({
+			titolo: z.string(),
+			titolo_en: z.string(),
 			data: z.coerce.date(),
+			data_fine: z.coerce.date().optional(),
 			luogo: z.string(),
+			descrizione: z.string().optional(),
+			descrizione_en: z.string().optional(),
 			link: z.string().url().optional(),
 			locandina: image().optional(),
 		}),

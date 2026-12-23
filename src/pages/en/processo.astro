@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ChapterAlternato from "../../components/ChapterAlternato.astro";
+import PlaceholderVideo from "../../components/PlaceholderVideo.astro";
+import { useTranslations } from "../../i18n/utils";
+import tornio from "../../assets/hero-tornio-bw.jpg";
+import smaltatura from "../../assets/jessica-smaltatura.jpg";
+
+const lang = "en";
+const t = useTranslations(lang);
+---
+
+<Layout
+	lang={lang}
+	title="The Workshop — Jeramica"
+	description="How every Jeramica piece is made: design, shaping, glazing and firing."
+>
+	<PageHeader eyebrow={t("processo.pagina_eyebrow")} titolo={t("processo.pagina_titolo")} lead={t("processo.pagina_intro")} />
+
+	<section class="band">
+		<div class="wrap video-wrap reveal">
+			<PlaceholderVideo lang={lang} />
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap capitoli">
+			<ChapterAlternato titolo={t("processo.progettazione_nome")} lang={lang}>
+				<p>{t("processo.progettazione_testo")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato
+				titolo={t("processo.modellatura_nome")}
+				immagine={tornio}
+				fotoAlt="Jessica's hands on the wheel"
+				invertito
+				lang={lang}
+			>
+				<p>{t("processo.modellatura_testo")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato
+				titolo={t("processo.smaltatura_nome")}
+				immagine={smaltatura}
+				fotoAlt="Jessica glazing a piece"
+				lang={lang}
+			>
+				<p>{t("processo.smaltatura_testo")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato titolo={t("processo.cottura_nome")} invertito lang={lang}>
+				<p>{t("processo.cottura_testo")}</p>
+			</ChapterAlternato>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.video-wrap {
+		max-width: 320px;
+	}
+
+	.capitoli {
+		display: grid;
+	}
+</style>

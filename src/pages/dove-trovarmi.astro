@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
+import PrivacyConsent from "../components/PrivacyConsent.astro";
+import FormFeedback from "../components/FormFeedback.astro";
+import EventCard from "../components/EventCard.astro";
+import { useTranslations } from "../i18n/utils";
+import { getEventiFuturi, getEventiPassati } from "../lib/content";
+
+const lang = "it";
+const t = useTranslations(lang);
+const eventiFuturi = await getEventiFuturi();
+const eventiPassati = await getEventiPassati();
+---
+
+<Layout
+	lang={lang}
+	title="Dove trovarmi — Jeramica"
+	description="Scrivi a Jessica di Jeramica: email, social e modulo di contatto per commissioni, domande o collaborazioni."
+>
+	<PageHeader eyebrow={t("dove.eyebrow")} titolo={t("dove.titolo")} lead={t("dove.intro")} />
+
+	<section class="band">
+		<div class="wrap">
+			<div class="contatti reveal">
+				<a href="mailto:info@jeramica.it">info@jeramica.it</a>
+				<a href="tel:+393337986434">+39 333 7986434</a>
+				<a href="https://www.instagram.com/jeramica_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+				<a href="https://www.facebook.com/profile.php?id=100005363474824" target="_blank" rel="noopener noreferrer">
+					Facebook
+				</a>
+				<a href="https://www.tiktok.com/@jeramica_" target="_blank" rel="noopener noreferrer">TikTok</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap narrow">
+			<span class="eyebrow reveal">{t("dove.form_eyebrow")}</span>
+			<h2 class="reveal">{t("dove.form_titolo")}</h2>
+			<p class="lead reveal">{t("dove.form_intro")}</p>
+
+			<form class="contact-form reveal" data-formspree action="https://formspree.io/f/xyegwloz" method="POST">
+				<div class="riga">
+					<div>
+						<label for="dove-nome">{t("form.nome")}</label>
+						<input type="text" id="dove-nome" name="name" autocomplete="name" required />
+					</div>
+					<div>
+						<label for="dove-email">{t("form.email")}</label>
+						<input type="email" id="dove-email" name="_replyto" autocomplete="email" required />
+					</div>
+				</div>
+				<div>
+					<label for="dove-messaggio">{t("form.messaggio")}</label>
+					<textarea id="dove-messaggio" name="message" rows="6" required></textarea>
+				</div>
+
+				<input type="hidden" name="tipo" value="contatto" />
+				<input type="hidden" name="_subject" value="Nuovo messaggio dal sito Jeramica" />
+				<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+				<PrivacyConsent lang={lang} />
+
+				<Button type="submit">{t("form.invia_messaggio")}</Button>
+			</form>
+			<FormFeedback lang={lang} />
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<span class="eyebrow reveal">{t("dove.eventi_eyebrow")}</span>
+			<h2 class="reveal">{t("dove.eventi_futuri_titolo")}</h2>
+			<div class="eventi reveal">
+				{
+					eventiFuturi.length > 0 ? (
+						eventiFuturi.map((evento) => <EventCard evento={evento} lang={lang} />)
+					) : (
+						<p class="nessun-evento">{t("dove.nessun_evento")}</p>
+					)
+				}
+			</div>
+		</div>
+	</section>
+
+	{
+		eventiPassati.length > 0 && (
+			<section class="band alt">
+				<div class="wrap">
+					<h2 class="reveal">{t("dove.eventi_passati_titolo")}</h2>
+					<div class="eventi reveal">
+						{eventiPassati.map((evento) => <EventCard evento={evento} lang={lang} passato />)}
+					</div>
+				</div>
+			</section>
+		)
+	}
+</Layout>
+
+<script src="../scripts/formspree-form.js"></script>
+
+<style>
+	.contatti {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+	}
+
+	.contatti a {
+		min-height: 46px;
+		padding: 10px 18px;
+		border: 1.5px solid var(--ingobbio);
+		border-radius: var(--radius-field);
+		display: inline-flex;
+		align-items: center;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.contatti a:hover {
+		background: var(--biscotto);
+	}
+
+	.narrow {
+		max-width: 640px;
+	}
+
+	.eyebrow {
+		display: block;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--smalto-bronzo);
+		margin-bottom: var(--space-2);
+	}
+
+	h2 {
+		margin-bottom: var(--space-3);
+	}
+
+	.lead {
+		margin-bottom: var(--space-6);
+	}
+
+	.contact-form {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.riga {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-4);
+	}
+
+	.eventi {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+	}
+
+	.nessun-evento {
+		color: var(--colore-testo-muto);
+	}
+
+	@media (max-width: 700px) {
+		.riga {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import LegalNotice from "../../components/LegalNotice.astro";
+
+const lang = "en";
+---
+
+<Layout lang={lang} title="Privacy Policy — Jeramica" description="Privacy policy of the Jeramica website." noindex>
+	<PageHeader eyebrow="Legal information" titolo="Privacy Policy" />
+	<section class="band">
+		<div class="wrap narrow legal reveal">
+			<LegalNotice lang={lang} />
+
+			<h2>1. Data controller</h2>
+			<p>
+				The data controller for data collected through the jeramica.it website (placeholder domain) is
+				Jessica [Surname], based at Via dell'Argilla 12, City (postcode) — VAT no. 00000000000 (placeholder data).
+				For any information regarding the processing of personal data, you can write to{" "}
+				<a href="mailto:privacy@jeramica.it">privacy@jeramica.it</a> (placeholder address).
+			</p>
+
+			<h2>2. Types of data collected</h2>
+			<p>Among the personal data collected directly or via third parties, this site may process:</p>
+			<ul>
+				<li>Contact data voluntarily provided through the contact form (name, email, message);</li>
+				<li>Browsing data automatically collected by IT systems (IP address, browser type, pages visited);</li>
+				<li>Cookies and similar identifiers, as described in the <a href="/en/cookie">Cookie Policy</a>.</li>
+			</ul>
+
+			<h2>3. Purposes and legal basis of processing</h2>
+			<p>The data collected is processed for the following purposes:</p>
+			<ul>
+				<li>Responding to contact or information requests (legal basis: pre-contractual measures / consent);</li>
+				<li>Ensuring the security and correct functioning of the site (legal basis: legitimate interest);</li>
+				<li>Any aggregated statistical analysis of site usage, only with prior consent (legal basis: consent).</li>
+			</ul>
+
+			<h2>4. Processing methods</h2>
+			<p>
+				Processing is carried out using IT and telematic tools, with logic strictly related to the purposes
+				indicated, and in any case in a way that guarantees the security and confidentiality of the data.
+			</p>
+
+			<h2>5. Data communication and disclosure</h2>
+			<p>
+				Data may be communicated to third-party providers of instrumental services (e.g. hosting, email sending
+				via Formspree) exclusively for the purposes indicated above. Data will not be disclosed or sold to third parties.
+			</p>
+
+			<h2>6. Retention period</h2>
+			<p>
+				Data is retained for the time necessary to fulfil the purposes for which it was collected, unless legal
+				obligations require a longer retention period.
+			</p>
+
+			<h2>7. Rights of the data subject</h2>
+			<p>At any time you can exercise, by contacting the Data Controller, the rights set out in articles 15-22 of the GDPR, including:</p>
+			<ul>
+				<li>Access to your personal data;</li>
+				<li>Rectification or deletion of the same;</li>
+				<li>Restriction of processing;</li>
+				<li>Objection to processing;</li>
+				<li>Data portability;</li>
+				<li>Lodging a complaint with the Data Protection Authority.</li>
+			</ul>
+
+			<h2>8. Controller and updates</h2>
+			<p>
+				This notice may be updated over time. Last update date (placeholder): 21/07/2026.
+			</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.narrow {
+		max-width: 760px;
+	}
+
+	.legal h2 {
+		font-size: var(--text-xl);
+		margin-top: var(--space-7);
+		margin-bottom: var(--space-3);
+	}
+
+	.legal h2:first-of-type {
+		margin-top: 0;
+	}
+
+	.legal p,
+	.legal li {
+		color: var(--colore-testo-muto);
+	}
+
+	.legal ul {
+		padding-left: 1.2em;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.legal a {
+		color: var(--smalto-bronzo);
+	}
+</style>

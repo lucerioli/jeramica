@@ -19,10 +19,26 @@ export async function contaProdottiPerCollezione(
 	return prodotti.filter((p) => p.data.collezione === collezione).length;
 }
 
-export async function getProssimoEvento(): Promise<CollectionEntry<"eventi"> | undefined> {
+function fineEvento(e: CollectionEntry<"eventi">): Date {
+	return e.data.data_fine ?? e.data.data;
+}
+
+export async function getEventiFuturi(): Promise<CollectionEntry<"eventi">[]> {
 	const eventi = await getCollection("eventi");
 	const ora = new Date();
 	return eventi
-		.filter((e) => e.data.data >= ora)
-		.sort((a, b) => a.data.data.getTime() - b.data.data.getTime())[0];
+		.filter((e) => fineEvento(e) >= ora)
+		.sort((a, b) => a.data.data.getTime() - b.data.data.getTime());
+}
+
+export async function getEventiPassati(): Promise<CollectionEntry<"eventi">[]> {
+	const eventi = await getCollection("eventi");
+	const ora = new Date();
+	return eventi
+		.filter((e) => fineEvento(e) < ora)
+		.sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+}
+
+export async function getProssimoEvento(): Promise<CollectionEntry<"eventi"> | undefined> {
+	return (await getEventiFuturi())[0];
 }

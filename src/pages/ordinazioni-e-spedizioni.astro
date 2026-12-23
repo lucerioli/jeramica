@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { useTranslations } from "../i18n/utils";
+
+const lang = "it";
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title="Ordinazioni e spedizioni — Jeramica" description={t("ordinazioni.titolo")}>
+	<PageHeader eyebrow={t("ordinazioni.eyebrow")} titolo={t("ordinazioni.titolo")} />
+	<section class="band">
+		<div class="wrap narrow">
+			<article class="reveal">
+				<h2>{t("ordinazioni.ordinazione_titolo")}</h2>
+				<p class="placeholder">{t("ordinazioni.ordinazione_testo")}</p>
+			</article>
+			<article class="reveal">
+				<h2>{t("ordinazioni.spedizione_titolo")}</h2>
+				<p>{t("ordinazioni.spedizione_testo")}</p>
+			</article>
+			<article class="reveal">
+				<h2>{t("ordinazioni.ritiro_titolo")}</h2>
+				<p>{t("ordinazioni.ritiro_testo")}</p>
+			</article>
+			<article class="reveal">
+				<h2>{t("ordinazioni.caparra_titolo")}</h2>
+				<p class="placeholder">{t("ordinazioni.caparra_testo")}</p>
+			</article>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.narrow {
+		max-width: 760px;
+		display: grid;
+		gap: var(--space-7);
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+		margin-bottom: var(--space-3);
+	}
+
+	.placeholder {
+		color: var(--smalto-bronzo);
+		font-style: italic;
+	}
+</style>

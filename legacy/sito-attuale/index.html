@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeramica — Ceramica artigianale fatta a mano</title>
+  <meta name="description" content="Jeramica: ceramica artigianale di Jessica. Vasi, ciotole e oggetti unici modellati a mano, dalla terra alle emozioni tangibili.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Jeramica — Ceramica artigianale fatta a mano">
+  <meta property="og:description" content="Dalla terra alle emozioni tangibili, un pezzo alla volta. Scopri la ceramica artigianale di Jessica.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero/video/hero-tornio-poster.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+  <div class="event-popup" id="event-popup" role="dialog" aria-modal="true" aria-labelledby="event-popup-message" hidden>
+    <div class="event-popup__backdrop" data-popup-dismiss></div>
+    <div class="event-popup__panel">
+      <button type="button" class="event-popup__close" id="event-popup-close" aria-label="Chiudi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p id="event-popup-message" class="event-popup__message">
+        Vienimi a trovare! Dal 19 al 23 Agosto sono a Medievalis, a Pontremoli (MS) in Via Cavour!
+      </p>
+      <img src="images/eventi/medievalis-2026-locandina.jpg" alt="Locandina di Medievalis 2026 a Pontremoli" class="event-popup__poster" loading="eager">
+      <button type="button" class="btn btn--primary event-popup__cta" id="event-popup-continue">Continua e vai al sito</button>
+    </div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <main id="main-content">
+
+    <!-- 1. Hero -->
+    <section class="hero-outer" aria-label="Presentazione Jeramica">
+      <div class="container">
+        <div class="hero">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="images/hero/video/hero-tornio-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="images/hero/video/hero-tornio.mp4" type="video/mp4">
+          </video>
+
+          <div class="hero__scrim"></div>
+
+          <div class="hero__content">
+            <h1 class="hero__title">
+              <img src="images/logo_bianco.svg" alt="Jeramica" class="hero__logo-img">
+            </h1>
+            <p class="hero__tagline">Dalla terra alle emozioni tangibili, un pezzo alla volta.</p>
+          </div>
+
+          <a href="#about-preview" class="hero__scroll-cue" aria-label="Scorri per scoprire di più">
+            Scopri di più
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Chi sono (anteprima) -->
+    <section class="section about-preview" id="about-preview">
+      <div class="container about-preview__grid">
+        <div class="about-preview__text reveal">
+          <span class="section-heading__eyebrow">Chi sono</span>
+          <h2>Jessica, tra le mani e il tornio</h2>
+          <p>
+            Da sempre cerco rifugio nella materia. Dopo il liceo artistico a Milano e gli studi da tecnico
+            ceramista a Montelupo Fiorentino, sono tornata in Lunigiana, la mia terra d'origine, per lavorare
+            l'argilla con le mani.
+          </p>
+          <p>
+            Jeramica nasce da qui: oggetti funzionali, pensati per la vita di tutti i giorni, e un percorso
+            che guarda alla sperimentazione, all'autoproduzione delle materie prime e alla sostenibilità.
+          </p>
+          <p>
+            La ceramica porta con sé la memoria. Io sento la necessità di raccontarla.
+          </p>
+          <a href="chi-sono.html" class="btn btn--outline">Scopri la mia storia</a>
+        </div>
+        <div class="about-preview__media reveal">
+          <img src="images/chi-sono/ritratto.svg" alt="Ritratto di Jessica al lavoro nel suo laboratorio di ceramica" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Vetrina lavori -->
+    <section class="section" aria-labelledby="vetrina-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-heading__eyebrow">Portfolio</span>
+          <h2 id="vetrina-heading">Vetrina lavori</h2>
+        </div>
+
+        <div class="portfolio-grid reveal">
+          <div class="portfolio-item portfolio-item--1" style="--aspect: 1 / 1;">
+            <img src="images/portfolio/opera-01.svg" alt="Ciotola in ceramica smaltata color terracotta" loading="lazy">
+          </div>
+          <div class="portfolio-item portfolio-item--2" style="--aspect: 8 / 11;">
+            <img src="images/portfolio/opera-02.svg" alt="Vaso alto della linea Terra, smalto scuro" loading="lazy">
+          </div>
+          <div class="portfolio-item portfolio-item--3" style="--aspect: 3 / 2;">
+            <img src="images/portfolio/opera-03.svg" alt="Set di tazze da caffè artigianali allineate" loading="lazy">
+          </div>
+          <div class="portfolio-item portfolio-item--4" style="--aspect: 3 / 2;">
+            <img src="images/portfolio/opera-04.svg" alt="Piatti da portata in ceramica disposti in fila" loading="lazy">
+          </div>
+          <div class="portfolio-item portfolio-item--5" style="--aspect: 1 / 1;">
+            <img src="images/portfolio/opera-05.svg" alt="Dettaglio di texture ispirata alla stampa linocut" loading="lazy">
+          </div>
+          <div class="portfolio-item portfolio-item--6" style="--aspect: 8 / 11;">
+            <img src="images/portfolio/opera-06.svg" alt="Brocca artigianale in ceramica smaltata" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Dove trovarmi prossimamente -->
+    <section class="section" style="background-color: var(--color-surface-alt);" aria-labelledby="eventi-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-heading__eyebrow">Mercatini e fiere</span>
+          <h2 id="eventi-heading">Dove trovarmi prossimamente</h2>
+        </div>
+
+        <article class="featured-event reveal">
+          <div class="featured-event__poster">
+            <img src="images/eventi/medievalis-2026-locandina.jpg" alt="Locandina di Medievalis 2026 a Pontremoli" loading="lazy">
+          </div>
+          <div class="featured-event__info">
+            <div class="featured-event__header">
+              <div class="featured-event__calendar">
+                <span class="featured-event__calendar-days">19&ndash;23</span>
+                <span class="featured-event__calendar-month">Agosto 2026</span>
+              </div>
+              <div>
+                <h3 class="featured-event__title">Medievalis 2026</h3>
+                <p class="featured-event__location">Pontremoli (MS) &mdash; Via Cavour</p>
+              </div>
+            </div>
+            <p>
+              Cinque giorni di rievocazione storica nel cuore medievale di Pontremoli: sarò presente con i
+              miei lavori in ceramica. Vienimi a trovare!
+            </p>
+            <a href="https://www.medievalis.eu/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Sito dell'evento</a>
+          </div>
+        </article>
+
+        <div class="events-cta reveal">
+          <a href="dove-trovarmi.html" class="btn btn--primary">Vedi tutti gli eventi</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js?v=4"></script>
+  <script src="js/home.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+---
+import { useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="legal-notice reveal">
+	<strong>{t("legal.revisione_titolo")}</strong>
+	<p>{t("legal.revisione_testo")}</p>
+</div>
+
+<style>
+	.legal-notice {
+		background: var(--biscotto);
+		border-radius: var(--radius-slab);
+		padding: var(--space-5);
+		margin-bottom: var(--space-7);
+	}
+
+	.legal-notice strong {
+		display: block;
+		color: var(--smalto-bronzo);
+		margin-bottom: var(--space-2);
+	}
+
+	.legal-notice p {
+		color: var(--colore-testo-muto);
+		font-size: var(--text-sm);
+		margin: 0;
+	}
+</style>

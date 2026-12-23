@@ -1,0 +1,35 @@
+---
+interface Props {
+	eyebrow: string;
+	titolo: string;
+	lead?: string;
+}
+
+const { eyebrow, titolo, lead } = Astro.props;
+---
+
+<section class="band page-header">
+	<div class="wrap reveal">
+		<span class="eyebrow">{eyebrow}</span>
+		<h1>{titolo}</h1>
+		{lead && <p class="lead">{lead}</p>}
+	</div>
+</section>
+
+<style>
+	.page-header {
+		padding-bottom: var(--space-4);
+	}
+
+	.eyebrow {
+		display: block;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--smalto-bronzo);
+		margin-bottom: var(--space-2);
+	}
+
+	h1 {
+		margin-bottom: var(--space-4);
+	}
+</style>

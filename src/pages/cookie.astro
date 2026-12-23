@@ -1,0 +1,129 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import LegalNotice from "../components/LegalNotice.astro";
+
+const lang = "it";
+---
+
+<Layout lang={lang} title="Cookie Policy — Jeramica" description="Cookie Policy del sito Jeramica." noindex>
+	<PageHeader eyebrow="Informazioni legali" titolo="Cookie Policy" />
+	<section class="band">
+		<div class="wrap narrow legal reveal">
+			<LegalNotice lang={lang} />
+
+			<h2>1. Cosa sono i cookie</h2>
+			<p>
+				I cookie sono piccoli file di testo che i siti visitati inviano al terminale dell'utente, dove vengono
+				memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva. Servono per far funzionare
+				correttamente il sito, migliorarne le prestazioni e, previo consenso, analizzare come viene utilizzato.
+			</p>
+
+			<h2>2. Come gestiamo il consenso</h2>
+			<p>
+				Alla prima visita del sito viene mostrato un banner che permette di accettare tutti i cookie, rifiutare
+				quelli non essenziali con un solo clic, oppure personalizzare la scelta per categoria. La scelta viene
+				salvata nel browser e può essere modificata in qualsiasi momento dal link presente nel footer di ogni pagina.
+			</p>
+
+			<h2>3. Categorie di cookie utilizzati</h2>
+
+			<h3>3.1 Cookie tecnici essenziali</h3>
+			<p>Necessari al funzionamento di base del sito. Non richiedono consenso e non possono essere disattivati.</p>
+			<table>
+				<thead>
+					<tr><th>Nome (placeholder)</th><th>Finalità</th><th>Durata</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>jeramica-cookie-consent</td><td>Memorizza le preferenze cookie espresse dall'utente</td><td>12 mesi (locale al browser)</td></tr>
+				</tbody>
+			</table>
+
+			<h3>3.2 Cookie di analisi (facoltativi)</h3>
+			<p>
+				Attivi solo previo consenso esplicito. Potrebbero essere utilizzati in futuro per raccogliere statistiche
+				aggregate e anonime sull'utilizzo del sito (es. Google Analytics o servizio equivalente, non ancora installato
+				alla data odierna). Questa tabella verrà aggiornata non appena verrà attivato un servizio di analisi reale.
+			</p>
+			<table>
+				<thead>
+					<tr><th>Servizio (placeholder)</th><th>Finalità</th><th>Durata</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Da definire</td><td>Statistiche di visita in forma aggregata</td><td>Da definire</td></tr>
+				</tbody>
+			</table>
+
+			<h3>3.3 Cookie di terze parti</h3>
+			<p>
+				Il sito potrebbe incorporare contenuti o servizi di terze parti (es. mappe, servizio di invio email del
+				modulo contatti tramite Formspree) che possono impostare propri cookie secondo le rispettive policy, che
+				invitiamo a consultare sui siti dei relativi fornitori.
+			</p>
+
+			<h2>4. Come disabilitare i cookie dal browser</h2>
+			<p>
+				Oltre agli strumenti forniti da questo sito, è possibile gestire o eliminare i cookie tramite le impostazioni
+				del proprio browser. Le modalità variano a seconda del browser utilizzato (Chrome, Firefox, Safari, Edge);
+				si consiglia di consultare la guida ufficiale del proprio browser.
+			</p>
+
+			<h2>5. Aggiornamenti alla presente Cookie Policy</h2>
+			<p>
+				Questa informativa potrà essere aggiornata nel tempo, anche in relazione a modifiche normative. Data ultimo
+				aggiornamento (placeholder): 21/07/2026.
+			</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.narrow {
+		max-width: 760px;
+	}
+
+	.legal h2 {
+		font-size: var(--text-xl);
+		margin-top: var(--space-7);
+		margin-bottom: var(--space-3);
+	}
+
+	.legal h2:first-of-type {
+		margin-top: 0;
+	}
+
+	.legal h3 {
+		margin-top: var(--space-5);
+		margin-bottom: var(--space-2);
+	}
+
+	.legal p,
+	.legal li {
+		color: var(--colore-testo-muto);
+	}
+
+	.legal ul {
+		padding-left: 1.2em;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.legal table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+		margin-bottom: var(--space-4);
+	}
+
+	.legal th,
+	.legal td {
+		text-align: left;
+		padding: var(--space-2) var(--space-3);
+		border-bottom: 1px solid var(--ingobbio);
+		color: var(--colore-testo-muto);
+	}
+
+	.legal a {
+		color: var(--smalto-bronzo);
+	}
+</style>

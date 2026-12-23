@@ -1,0 +1,213 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
+import PrivacyConsent from "../components/PrivacyConsent.astro";
+import FormFeedback from "../components/FormFeedback.astro";
+import { useTranslations } from "../i18n/utils";
+
+const lang = "it";
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title="Su misura — Jeramica" description={t("sumisura.pagina_titolo")}>
+	<PageHeader eyebrow={t("sumisura.pagina_eyebrow")} titolo={t("sumisura.pagina_titolo")} />
+
+	<section class="band">
+		<div class="wrap">
+			<h2 class="reveal">{t("sumisura.percorsi_titolo")}</h2>
+
+			<form
+				class="sumisura-form reveal"
+				data-sumisura
+				data-formspree
+				action="https://formspree.io/f/xyegwloz"
+				method="POST"
+			>
+				<div class="percorsi">
+					<label class="percorso">
+						<input type="radio" name="percorso" value="regalo" required />
+						<span class="percorso-content">
+							<strong>{t("sumisura.percorso_regalo_titolo")}</strong>
+							<small>{t("sumisura.percorso_regalo_testo")}</small>
+						</span>
+					</label>
+					<label class="percorso">
+						<input type="radio" name="percorso" value="ristoranti" />
+						<span class="percorso-content">
+							<strong>{t("sumisura.percorso_ristoranti_titolo")}</strong>
+							<small>{t("sumisura.percorso_ristoranti_testo")}</small>
+						</span>
+					</label>
+					<label class="percorso">
+						<input type="radio" name="percorso" value="negozi" />
+						<span class="percorso-content">
+							<strong>{t("sumisura.percorso_negozi_titolo")}</strong>
+							<small>{t("sumisura.percorso_negozi_testo")}</small>
+						</span>
+					</label>
+				</div>
+
+				<div class="prog" aria-hidden="true">
+					<i class="on"></i><i></i><i></i><i></i>
+				</div>
+
+				<fieldset class="wstep">
+					<legend>{t("sumisura.step1_titolo")}</legend>
+					<label for="su-idea">{t("sumisura.step1_label")}</label>
+					<textarea id="su-idea" name="idea" rows="4" required></textarea>
+				</fieldset>
+
+				<fieldset class="wstep">
+					<legend>{t("sumisura.step2_titolo")}</legend>
+					<label for="su-quantita">{t("sumisura.step2_label")}</label>
+					<input id="su-quantita" name="quantita" type="text" required />
+				</fieldset>
+
+				<fieldset class="wstep">
+					<legend>{t("sumisura.step3_titolo")}</legend>
+					<label for="su-tempi">{t("sumisura.step3_label")}</label>
+					<input id="su-tempi" name="tempi" type="text" required />
+				</fieldset>
+
+				<fieldset class="wstep">
+					<legend>{t("sumisura.step4_titolo")}</legend>
+					<label for="su-nome">{t("form.nome")}</label>
+					<input id="su-nome" name="name" type="text" autocomplete="name" required />
+					<label for="su-email">{t("form.email")}</label>
+					<input id="su-email" name="_replyto" type="email" autocomplete="email" required />
+				</fieldset>
+
+				<input type="hidden" name="tipo" value="su-misura" />
+				<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+				<PrivacyConsent lang={lang} />
+
+				<div class="wnav">
+					<Button type="button" variant="ghost" class="wnav-indietro" hidden>{t("sumisura.indietro")}</Button>
+					<Button type="button" class="wnav-avanti" hidden>{t("sumisura.avanti")}</Button>
+					<Button type="submit" class="wnav-invia">{t("sumisura.invia")}</Button>
+				</div>
+			</form>
+
+			<FormFeedback lang={lang} />
+		</div>
+	</section>
+</Layout>
+
+<script src="../scripts/sumisura-wizard.js"></script>
+<script src="../scripts/formspree-form.js"></script>
+
+<style>
+	h2 {
+		margin-bottom: var(--space-6);
+	}
+
+	.sumisura-form {
+		display: grid;
+		gap: var(--space-5);
+		max-width: 640px;
+	}
+
+	.percorsi {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+		margin-bottom: var(--space-3);
+	}
+
+	.percorso {
+		cursor: pointer;
+		margin: 0;
+	}
+
+	.percorso input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+	}
+
+	.percorso-content {
+		display: block;
+		padding: var(--space-5);
+		background: var(--argilla-cruda);
+		border: 2px solid transparent;
+		border-radius: var(--radius-slab);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.percorso-content strong {
+		display: block;
+		margin-bottom: var(--space-2);
+	}
+
+	.percorso-content small {
+		color: var(--colore-testo-muto);
+		font-size: var(--text-sm);
+	}
+
+	.percorso:has(input:checked) .percorso-content {
+		border-color: var(--terra);
+	}
+
+	.percorso input:focus-visible + .percorso-content {
+		outline: 3px solid var(--colore-focus);
+		outline-offset: 3px;
+	}
+
+	.prog {
+		display: none;
+	}
+
+	:global(.js-wizard) .prog {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 6px;
+	}
+
+	.prog i {
+		height: 6px;
+		border-radius: 4px;
+		background: var(--ingobbio);
+	}
+
+	.prog i.on {
+		background: var(--terra);
+	}
+
+	fieldset {
+		border: 0;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	legend {
+		font-weight: 600;
+		font-size: var(--text-lg);
+		padding: 0;
+		margin-bottom: var(--space-2);
+	}
+
+	:global(.js-wizard) .wstep {
+		display: none;
+	}
+
+	:global(.js-wizard) .wstep.attivo {
+		display: grid;
+	}
+
+	.wnav {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	@media (max-width: 760px) {
+		.percorsi {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,85 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ChapterAlternato from "../components/ChapterAlternato.astro";
+import { useTranslations } from "../i18n/utils";
+import jessicaAlLavoro from "../assets/jessica-al-lavoro-bn.jpg";
+import jessicaSmaltatura from "../assets/jessica-smaltatura.jpg";
+
+const lang = "it";
+const t = useTranslations(lang);
+---
+
+<Layout
+	lang={lang}
+	title="Storia — Jeramica"
+	description="Ciao, sono Jessica: la storia dietro Jeramica, dal primo corso di ceramica al laboratorio di oggi."
+>
+	<PageHeader eyebrow={t("storia.eyebrow")} titolo={t("storia.titolo")} />
+
+	<section class="band">
+		<div class="wrap capitoli">
+			<ChapterAlternato titolo={t("storia.cap1_titolo")} lang={lang}>
+				<p>{t("storia.cap1_p1")}</p>
+				<p>{t("storia.cap1_p2")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato titolo={t("storia.cap2_titolo")} invertito lang={lang}>
+				<p>{t("storia.cap2_p1")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato
+				titolo={t("storia.cap3_titolo")}
+				immagine={jessicaAlLavoro}
+				fotoAlt="Jessica al lavoro"
+				lang={lang}
+			>
+				<p>{t("storia.cap3_p1")}</p>
+			</ChapterAlternato>
+
+			<ChapterAlternato
+				titolo={t("storia.cap4_titolo")}
+				immagine={jessicaSmaltatura}
+				fotoAlt="Jessica durante la smaltatura"
+				invertito
+				lang={lang}
+			>
+				<p>{t("storia.cap4_p1")}</p>
+			</ChapterAlternato>
+		</div>
+	</section>
+
+	<section class="band alt quote">
+		<div class="wrap reveal">
+			<blockquote>{t("citazione.testo")}</blockquote>
+			<p class="firma">{t("citazione.firma")}</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.capitoli {
+		display: grid;
+	}
+
+	.quote {
+		text-align: center;
+	}
+
+	.quote .wrap {
+		max-width: 760px;
+	}
+
+	.quote blockquote {
+		margin: 0;
+		font-size: var(--text-2xl);
+		line-height: 1.2;
+		font-weight: 500;
+		color: var(--terra);
+	}
+
+	.quote .firma {
+		margin-top: var(--space-4);
+		color: var(--colore-testo-muto);
+	}
+</style>

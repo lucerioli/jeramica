@@ -1,0 +1,56 @@
+---
+import { useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="form-feedback" hidden>
+	<div class="form-grazie">
+		<h3>{t("form.grazie_titolo")}</h3>
+		<p>{t("form.grazie_testo")}</p>
+		<h4>{t("form.riepilogo_titolo")}</h4>
+		<ul class="form-riepilogo-lista"></ul>
+	</div>
+	<p class="form-errore" hidden>{t("form.errore")}</p>
+</div>
+
+<style>
+	.form-feedback {
+		background: var(--argilla-cruda);
+		border-radius: var(--radius-slab);
+		padding: var(--space-6);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.form-grazie h3 {
+		color: var(--terra);
+	}
+
+	.form-grazie h4 {
+		font-size: var(--text-sm);
+		font-weight: 600;
+		margin-top: var(--space-5);
+		margin-bottom: var(--space-2);
+	}
+
+	.form-riepilogo-lista {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-1);
+		font-size: var(--text-sm);
+		color: var(--colore-testo-muto);
+	}
+
+	.form-errore {
+		color: var(--smalto-bronzo);
+		font-weight: 500;
+	}
+</style>

@@ -8,6 +8,13 @@
 	font-display: swap;
 }
 
+/* garantisce che l'attributo hidden vinca sempre, anche sopra a .btn{display:inline-flex}
+   e simili dichiarati nei componenti (stessa specificità, ma questa regola è globale e
+   va tenuta per ultima/più specifica con !important) */
+[hidden] {
+	display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -79,6 +86,32 @@ textarea {
 	color: inherit;
 }
 
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+	min-height: 46px;
+	padding: 10px 14px;
+	border: 1.5px solid var(--ingobbio);
+	border-radius: var(--radius-field);
+	background: var(--argilla-cruda);
+	font-size: var(--text-base);
+	width: 100%;
+}
+
+textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+label {
+	font-size: var(--text-sm);
+	font-weight: 600;
+	display: block;
+	margin-bottom: var(--space-2);
+}
+
 blockquote {
 	font-weight: 500;
 }
@@ -127,31 +160,33 @@ summary:focus-visible,
 	outline-offset: 3px;
 }
 
-/* entrata lenta + rivelazione immagini */
-.reveal {
+/* entrata lenta + rivelazione immagini: il contenuto resta visibile di default
+   (niente JavaScript = niente .reveal nascosto) e si nasconde solo se reveal.js
+   è davvero partito, grazie alla classe "js" aggiunta su <html> a inizio pagina */
+html.js .reveal {
 	opacity: 0;
 	transform: translateY(16px);
 	transition: opacity var(--durata-entrata) var(--ease-materico),
 		transform var(--durata-entrata) var(--ease-materico);
 }
 
-.reveal.in {
+html.js .reveal.in {
 	opacity: 1;
 	transform: none;
 }
 
-.reveal-img {
+html.js .reveal-img {
 	clip-path: inset(0 100% 0 0);
 	transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
-.reveal-img.in {
+html.js .reveal-img.in {
 	clip-path: inset(0 0 0 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.reveal,
-	.reveal-img {
+	html.js .reveal,
+	html.js .reveal-img {
 		opacity: 1;
 		transform: none;
 		clip-path: inset(0 0 0 0);

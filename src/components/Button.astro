@@ -6,6 +6,7 @@ interface Props {
 	class?: string;
 	target?: string;
 	rel?: string;
+	hidden?: boolean;
 }
 
 const { href, variant = "solid", type = "button", class: className, ...rest } = Astro.props;

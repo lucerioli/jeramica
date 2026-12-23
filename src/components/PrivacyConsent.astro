@@ -1,0 +1,39 @@
+---
+import { useTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = lang === "it" ? "" : "/en";
+---
+
+<label class="consenso-privacy">
+	<input type="checkbox" name="consenso_privacy" required />
+	<span>{t("form.consenso_prefisso")} <a href={`${base}/privacy`}>{t("footer.privacy")}</a>.</span>
+</label>
+
+<style>
+	.consenso-privacy {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		font-size: var(--text-sm);
+		font-weight: 400;
+		color: var(--colore-testo-muto);
+	}
+
+	.consenso-privacy input {
+		width: 18px;
+		height: 18px;
+		min-height: 0;
+		margin-top: 2px;
+	}
+
+	.consenso-privacy a {
+		color: var(--smalto-bronzo);
+	}
+</style>

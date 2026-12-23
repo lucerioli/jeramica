@@ -12,3 +12,28 @@ export function formatPrezzo(n: number, lang: Lang): string {
 		minimumFractionDigits: n % 1 === 0 ? 0 : 2,
 	}).format(n);
 }
+
+export function formatCalendarioEvento(
+	data: Date,
+	dataFine: Date | undefined,
+	lang: Lang
+): { giorno: string; meseAnno: string } {
+	const fmt = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
+		month: "short",
+		year: "numeric",
+	});
+
+	if (dataFine && dataFine.getTime() !== data.getTime()) {
+		const stessoMese =
+			data.getMonth() === dataFine.getMonth() && data.getFullYear() === dataFine.getFullYear();
+		if (stessoMese) {
+			return { giorno: `${data.getDate()}–${dataFine.getDate()}`, meseAnno: fmt.format(data) };
+		}
+		return {
+			giorno: `${data.getDate()}–${dataFine.getDate()}`,
+			meseAnno: `${fmt.format(data)} – ${fmt.format(dataFine)}`,
+		};
+	}
+
+	return { giorno: String(data.getDate()), meseAnno: fmt.format(data) };
+}
