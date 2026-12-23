@@ -1,7 +1,10 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export async function getProdottiPubblicati(): Promise<CollectionEntry<"prodotti">[]> {
-	return getCollection("prodotti", (entry) => import.meta.env.DEV || !entry.data.bozza);
+	// In sviluppo e sul sito di prova (PUBLIC_NOINDEX=true) si vedono anche i prodotti
+	// bozza; spariscono solo nella build di lancio (senza quella variabile).
+	const mostraBozze = import.meta.env.DEV || import.meta.env.PUBLIC_NOINDEX === "true";
+	return getCollection("prodotti", (entry) => mostraBozze || !entry.data.bozza);
 }
 
 export async function getProdottiInEvidenza(max = 8): Promise<CollectionEntry<"prodotti">[]> {

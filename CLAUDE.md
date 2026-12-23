@@ -30,8 +30,8 @@ Messaggio generale: "pezzi unici fatti a mano". Ogni pezzo ha piccole variazioni
 - Earth Tone compare solo dentro il logo SVG: non è installato come web font, non esiste una classe `.display`.
 
 ## Collezioni
-- Al lancio: Casa, Gioielli, Natale.
-- La linea Signature non esiste ancora (ignora la collezione "Statue stele" del mockup).
+- Al lancio: Signature, Casa, Gioielli, Natale.
+- Signature corrisponde alla collezione "Statue stele" del mockup, nome visualizzato "Signature · Statue stele" ("Signature · Stele statues" in inglese).
 
 ## Fase VETRINA
 - Flag `SHOP_ENABLED=false` in `src/config.ts`.

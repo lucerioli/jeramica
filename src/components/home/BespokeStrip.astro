@@ -1,7 +1,6 @@
 ---
 import { useTranslations } from "../../i18n/utils";
 import type { Lang } from "../../i18n/ui";
-import Button from "../Button.astro";
 
 interface Props {
 	lang: Lang;
@@ -14,8 +13,10 @@ const base = lang === "it" ? "" : "/en";
 
 <section class="band strip">
 	<div class="wrap reveal">
-		<p>{t("sumisura.frase")}</p>
-		<Button href={`${base}/su-misura`}>{t("nav.sumisura")}</Button>
+		<p>
+			{t("sumisura.frase")}{" "}
+			<a href={`${base}/su-misura`} aria-label={t("sumisura.aria_label")}>{t("sumisura.bottone")}</a>
+		</p>
 	</div>
 </section>
 
@@ -25,11 +26,6 @@ const base = lang === "it" ? "" : "/en";
 	}
 
 	.wrap {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: var(--space-5);
-		flex-wrap: wrap;
 		text-align: center;
 	}
 
@@ -37,5 +33,16 @@ const base = lang === "it" ? "" : "/en";
 		font-size: var(--text-lg);
 		font-weight: 500;
 		margin: 0;
+	}
+
+	a {
+		color: var(--smalto-bronzo);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	a:hover {
+		color: var(--terra);
 	}
 </style>

@@ -25,3 +25,6 @@ pnpm-debug.log*
 # design source files
 public/images/*.psd
 public/images/*.ai
+
+# fogli di lavoro locali, solo di riferimento
+data/*.xlsx

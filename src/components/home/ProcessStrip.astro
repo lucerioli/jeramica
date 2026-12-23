@@ -1,6 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import { useTranslations } from "../../i18n/utils";
 import type { Lang } from "../../i18n/ui";
+import PlaceholderFoto from "../PlaceholderFoto.astro";
+import tornio from "../../assets/hero-tornio-bw.jpg";
+import smaltatura from "../../assets/jessica-smaltatura.jpg";
 
 interface Props {
 	lang: Lang;
@@ -10,10 +14,10 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const passi = [
-	{ nome: t("processo.progettazione_nome"), testo: t("processo.progettazione_testo") },
-	{ nome: t("processo.modellatura_nome"), testo: t("processo.modellatura_testo") },
-	{ nome: t("processo.smaltatura_nome"), testo: t("processo.smaltatura_testo") },
-	{ nome: t("processo.cottura_nome"), testo: t("processo.cottura_testo") },
+	{ nome: t("processo.progettazione_nome"), testo: t("processo.progettazione_testo"), foto: null },
+	{ nome: t("processo.modellatura_nome"), testo: t("processo.modellatura_testo"), foto: tornio },
+	{ nome: t("processo.smaltatura_nome"), testo: t("processo.smaltatura_testo"), foto: smaltatura },
+	{ nome: t("processo.cottura_nome"), testo: t("processo.cottura_testo"), foto: null },
 ];
 ---
 
@@ -21,16 +25,28 @@ const passi = [
 	<div class="wrap">
 		<h2 class="reveal">{t("processo.titolo")}</h2>
 		<div class="steps">
-			{passi.map((p, i) => (
-				<div class="step reveal">
-					<span class="num">{i + 1}</span>
-					<h3>{p.nome}</h3>
-					<p>{p.testo}</p>
-				</div>
+			{passi.map((p) => (
+				<button type="button" class="step reveal" aria-pressed="false">
+					<div class="step-photo">
+						{p.foto ? (
+							<Image src={p.foto} alt="" width={450} height={600} />
+						) : (
+							<PlaceholderFoto lang={lang} />
+						)}
+					</div>
+					<div class="step-gradient" />
+					<div class="step-front">
+						<h3>{p.nome}</h3>
+						<p>{p.testo}</p>
+					</div>
+					<span class="step-label">{p.nome}</span>
+				</button>
 			))}
 		</div>
 	</div>
 </section>
+
+<script src="../../scripts/process-steps.js"></script>
 
 <style>
 	h2 {
@@ -44,28 +60,101 @@ const passi = [
 	}
 
 	.step {
-		background: var(--argilla-cruda);
+		position: relative;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
 		border-radius: var(--radius-slab);
-		padding: var(--space-5);
+		border: 0;
+		padding: 0;
+		background: var(--argilla-cruda);
 		box-shadow: var(--shadow-soft);
+		cursor: pointer;
+		text-align: left;
+		font: inherit;
+		color: inherit;
 	}
 
-	.num {
-		display: inline-grid;
-		place-items: center;
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		background: var(--terra);
-		color: var(--colore-su-terra);
-		font-weight: 700;
-		font-size: var(--text-sm);
-		margin-bottom: var(--space-3);
+	.step-photo {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 0.35s ease;
 	}
 
-	.step p {
+	.step-photo :global(img),
+	.step-photo :global(.placeholder-foto) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.step-gradient {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(53, 25, 17, 0) 45%, rgba(53, 25, 17, 0.88));
+		opacity: 0;
+		transition: opacity 0.35s ease;
+	}
+
+	.step-front {
+		position: relative;
+		z-index: 1;
+		height: 100%;
+		padding: var(--space-5);
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		transition: opacity 0.35s ease;
+	}
+
+	.step-front p {
 		color: var(--colore-testo-muto);
 		margin-top: var(--space-2);
+		font-size: var(--text-sm);
+	}
+
+	.step-label {
+		position: absolute;
+		left: var(--space-5);
+		bottom: var(--space-4);
+		right: var(--space-5);
+		z-index: 1;
+		color: var(--argilla-cruda);
+		font-weight: 600;
+		font-size: var(--text-md);
+		opacity: 0;
+		transition: opacity 0.35s ease;
+	}
+
+	.step:focus-visible {
+		outline: 3px solid var(--colore-focus);
+		outline-offset: 3px;
+	}
+
+	.step:focus-visible .step-photo,
+	.step.active .step-photo,
+	.step:focus-visible .step-gradient,
+	.step.active .step-gradient,
+	.step:focus-visible .step-label,
+	.step.active .step-label {
+		opacity: 1;
+	}
+
+	.step:focus-visible .step-front,
+	.step.active .step-front {
+		opacity: 0;
+	}
+
+	@media (hover: hover) {
+		.step:hover .step-photo,
+		.step:hover .step-gradient,
+		.step:hover .step-label {
+			opacity: 1;
+		}
+
+		.step:hover .step-front {
+			opacity: 0;
+		}
 	}
 
 	@media (max-width: 900px) {
@@ -77,8 +166,9 @@ const passi = [
 		}
 
 		.step {
-			flex: 0 0 min(78%, 300px);
+			flex: 0 0 min(70%, 280px);
 			scroll-snap-align: start;
+			aspect-ratio: 3 / 4;
 		}
 	}
 </style>

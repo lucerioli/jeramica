@@ -6,7 +6,7 @@ const prodotti = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			codice: z.string(),
-			collezione: z.enum(["casa", "gioielli", "natale"]),
+			collezione: z.enum(["signature", "casa", "gioielli", "natale"]),
 			nome: z.string(),
 			nome_en: z.string(),
 			prezzo: z.number().positive(),
